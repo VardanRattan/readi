@@ -1,16 +1,16 @@
 export function Footer() {
   return (
-    <footer className="site-footer relative w-full overflow-hidden bg-white select-none border-t border-[rgba(28,25,23,0.08)]">
-      {/* Landscape background photo matching Hydras */}
+    <footer className="site-footer relative w-full overflow-hidden bg-[#f8f6f1] select-none">
+      {/* Landscape background photo fading in with the hue of the page */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/landing/hero-poster.jpg"
-        alt="Landscape atmospheric background"
+        alt=""
         draggable={false}
-        className="absolute inset-0 h-full w-full object-cover object-bottom pointer-events-none opacity-50"
+        className="absolute inset-0 h-full w-full object-cover object-bottom pointer-events-none opacity-55 mix-blend-multiply filter saturate-[0.85] sepia-[0.18] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_30%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_30%,black_100%)]"
       />
-      {/* Gradient overlay transitioning from page background to translucent */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#f8f6f1] via-[#f8f6f1]/60 to-transparent pointer-events-none" />
+      {/* Atmospheric hue wash matching the Warm Paper and Sage palette */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#f8f6f1] via-[#f8f6f1]/40 to-[#2f5d50]/10 pointer-events-none" />
 
       {/* Giant Hydras-style bottom watermark SVG wordmark touching the bottom edge */}
       <div
