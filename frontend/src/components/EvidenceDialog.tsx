@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { SkillMatch } from "@/lib/types";
-import { X, ShieldCheck } from "lucide-react";
+import { X, FileSearch } from "lucide-react";
 
 interface EvidenceDialogProps {
   item: SkillMatch | null;
@@ -28,6 +28,7 @@ export function EvidenceDialog({ item, onClose }: EvidenceDialogProps) {
   }, [item]);
 
   if (!item) return null;
+  const isSimulated = item.match_type === "simulator";
 
   return (
     <dialog
@@ -41,17 +42,17 @@ export function EvidenceDialog({ item, onClose }: EvidenceDialogProps) {
     >
       <div className="p-5 border-b border-[rgba(28,25,23,0.08)] flex items-center justify-between bg-[#f8f6f1]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-[#2f5d50]" />
+          <FileSearch className="w-5 h-5 text-[#2f5d50]" />
           <h3
             id="evidence-dialog-title"
             className="font-display text-base font-bold text-[#1c1917]"
           >
-            Verified Evidence Attribution
+            Evidence trail
           </h3>
         </div>
         <button
           onClick={onClose}
-          aria-label="Close evidence attribution dialog"
+          aria-label="Close evidence trail dialog"
           className="text-[#57534e] hover:text-[#1c1917] p-1 rounded-lg hover:bg-[rgba(28,25,23,0.06)] cursor-pointer"
         >
           <X className="w-5 h-5" />
@@ -75,7 +76,9 @@ export function EvidenceDialog({ item, onClose }: EvidenceDialogProps) {
           </div>
 
           <div className="text-right">
-            <span className="text-xs text-[#78716c] block">Confidence</span>
+            <span className="text-xs text-[#78716c] block">
+              Match confidence
+            </span>
             <span className="font-mono text-lg font-bold text-[#2f5d50] num-tabular">
               {Math.round(item.confidence * 100)}%
             </span>
@@ -85,7 +88,7 @@ export function EvidenceDialog({ item, onClose }: EvidenceDialogProps) {
         {/* Evidence Source & Snippet Box */}
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-[#57534e] block">
-            Evidence Source:
+            {isSimulated ? "Scenario source:" : "Profile source:"}
           </label>
           <div className="font-mono text-xs font-bold text-[#1c1917] bg-[#f8f6f1] border border-[rgba(28,25,23,0.09)] px-3 py-2 rounded-xl">
             {item.evidence_source}
@@ -94,19 +97,25 @@ export function EvidenceDialog({ item, onClose }: EvidenceDialogProps) {
 
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-[#57534e] block">
-            Verbatim Snippet from Profile:
+            {isSimulated ? "Projected evidence:" : "Profile details used:"}
           </label>
           <div className="text-xs text-[#24493f] bg-[#eaf1ee] border border-[#2f5d50]/20 p-3.5 rounded-xl leading-relaxed whitespace-pre-wrap font-sans">
-            &ldquo;{item.evidence_snippet}&rdquo;
+            {item.evidence_snippet}
           </div>
         </div>
+
+        <p className="text-xs text-[#78716c] leading-relaxed">
+          {isSimulated
+            ? "Hypothetical only; this does not change your profile."
+            : "This shows matched profile text; claims are not independently verified."}
+        </p>
 
         <div className="pt-2 border-t border-[rgba(28,25,23,0.08)] flex justify-end">
           <button
             onClick={onClose}
             className="px-4 py-2 bg-[#f1ede4] hover:bg-[#e7e1d5] text-xs font-semibold text-[#1c1917] rounded-xl transition-colors cursor-pointer"
           >
-            Close Inspector
+            Close
           </button>
         </div>
       </div>

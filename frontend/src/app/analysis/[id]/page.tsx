@@ -16,7 +16,7 @@ import { ArrowLeft, Printer, AlertCircle, Share2, Layers } from "lucide-react";
 
 function AnalysisDashboardContent({ id }: { id: string }) {
   const router = useRouter();
-  const { showToast } = useWorkspace();
+  const { showToast, setActiveProfileId } = useWorkspace();
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [siblingAnalyses, setSiblingAnalyses] = useState<AnalysisSummary[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -343,7 +343,13 @@ function AnalysisDashboardContent({ id }: { id: string }) {
       {/* Band 2: Core Diagnostic Split (12 Cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7">
-          <SkillDiagnosisTabs breakdown={analysis.skill_breakdown} />
+          <SkillDiagnosisTabs
+            breakdown={analysis.skill_breakdown}
+            onEditProfile={() => {
+              setActiveProfileId(analysis.profile_id);
+              router.push("/profile");
+            }}
+          />
         </div>
         <div className="lg:col-span-5">
           <RoadmapPanel

@@ -1,6 +1,6 @@
 import pytest
 from app.models import Profile, JobDescription
-from app.services.analyzer import run_analysis
+from app.services.analyzer import match_skill_evidence, run_analysis
 from app.services.seed import PRESET_PROFILES, PRESET_JDS
 from app.services.embedding_engine import get_embedding_engine
 
@@ -55,6 +55,55 @@ def test_aarav_vs_jd1_golden(aarav_profile, jd1_backend, engine):
     assert sim_result["jd_compatibility_score"] == 55.4
     assert sim_result["job_readiness_score"] == 51.7
     assert sim_result["decision_verdict"] == "Build Proof First"
+
+
+@pytest.mark.parametrize(
+    ("skill", "technical_skills", "certifications", "education", "source", "snippet"),
+    [
+        ("FastAPI", ["FastAPI"], [], [], "Technical skills", "FastAPI"),
+        (
+            "Python",
+            [],
+            [{"name": "Python Certificate", "issuer": "Python Institute"}],
+            [],
+            "Certifications",
+            "Python Certificate - Python Institute",
+        ),
+        (
+            "Computer Science",
+            [],
+            [],
+            [
+                {
+                    "degree": "BSc",
+                    "field": "Computer Science",
+                    "institution": "Local University",
+                }
+            ],
+            "Education",
+            "BSc in Computer Science Local University",
+        ),
+    ],
+)
+def test_surface_matches_return_actual_profile_source(
+    skill, technical_skills, certifications, education, source, snippet
+):
+    status, _, match, gap = match_skill_evidence(
+        skill_key=skill,
+        tier="required",
+        high_evidence=[],
+        surface_tech=technical_skills,
+        surface_soft=[],
+        certs=certifications,
+        education=education,
+        engine=None,
+    )
+
+    assert status == "weak"
+    assert match is not None
+    assert match.evidence_source == source
+    assert match.evidence_snippet == snippet
+    assert gap is None
 
 
 def test_meera_vs_jd1_golden(meera_profile, jd1_backend, engine):

@@ -10,13 +10,18 @@ import {
   XCircle,
   Eye,
   ChevronDown,
+  PencilLine,
 } from "lucide-react";
 
 interface SkillDiagnosisTabsProps {
   breakdown: SkillBreakdown;
+  onEditProfile: () => void;
 }
 
-export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
+export function SkillDiagnosisTabs({
+  breakdown,
+  onEditProfile,
+}: SkillDiagnosisTabsProps) {
   const [activeTab, setActiveTab] = useState<
     "all" | "strong" | "weak" | "missing"
   >("all");
@@ -55,13 +60,21 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
               Where the match comes from
             </h3>
             <p className="text-xs text-[#78716c] mt-0.5">
-              Explore the evidence behind every skill match. Select a proven or
-              unverified skill to see how Readi classified it.
+              Review the profile source and match signal. Readi does not
+              independently verify profile claims.
             </p>
           </div>
 
           {/* Tab Buttons & Expand All */}
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={onEditProfile}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2f5d50] hover:underline"
+            >
+              <PencilLine className="w-3.5 h-3.5" />
+              Correct profile
+            </button>
             <button
               type="button"
               onClick={toggleAll}
@@ -172,7 +185,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                           {item.skill}
                         </span>
                         <Badge variant="strong" className="text-xs uppercase">
-                          Proven
+                          Strong evidence
                         </Badge>
                         <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
                           {item.tier}
@@ -195,12 +208,12 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                         </div>
                       </div>
 
-                      {/* Inline Evidence Summary */}
+                      {/* Inline source evidence */}
                       <div className="text-xs text-[#24493f] bg-[#eaf1ee]/70 border border-[#2f5d50]/15 rounded-lg px-2.5 py-1.5 mt-1 leading-relaxed">
                         <span className="font-semibold text-[#1c1917]">
                           {item.evidence_source}:
                         </span>{" "}
-                        &ldquo;{item.evidence_snippet}&rdquo;
+                        {item.evidence_snippet}
                       </div>
                     </div>
                   </div>
@@ -211,15 +224,15 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-[rgba(28,25,23,0.06)]">
                         <div>
                           <span className="text-[#78716c] block text-xs uppercase font-mono">
-                            Diagnostic Verdict
+                            Evidence signal
                           </span>
                           <strong className="text-[#2f5d50]">
-                            Verified Practical Proof
+                            Strong profile match
                           </strong>
                         </div>
                         <div>
                           <span className="text-[#78716c] block text-xs uppercase font-mono">
-                            Semantic Match
+                            Match method
                           </span>
                           <span className="font-mono text-[#57534e]">
                             {item.match_type} (
@@ -229,11 +242,12 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                       </div>
                       <div>
                         <span className="text-[#78716c] block text-xs uppercase font-mono mb-0.5">
-                          Classification Rationale
+                          What this means
                         </span>
                         <p className="text-[#57534e] leading-relaxed">
-                          Candidate demonstrated practical execution of this
-                          skill with verifiable code or production deliverables.
+                          Readi found this skill in the profile source shown
+                          above. This is a match to profile text, not an
+                          independent verification of the work.
                         </p>
                       </div>
                       <div className="pt-1 flex justify-end">
@@ -245,7 +259,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                           }}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#2f5d50] hover:underline"
                         >
-                          <Eye className="w-3 h-3" /> Full Inspector Modal
+                          <Eye className="w-3 h-3" /> View evidence details
                           &rarr;
                         </button>
                       </div>
@@ -281,7 +295,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                           {item.skill}
                         </span>
                         <Badge variant="weak" className="text-xs uppercase">
-                          Unverified
+                          Limited evidence
                         </Badge>
                         <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
                           {item.tier}
@@ -320,15 +334,15 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-[rgba(28,25,23,0.06)]">
                         <div>
                           <span className="text-[#78716c] block text-xs uppercase font-mono">
-                            Diagnostic Verdict
+                            Evidence signal
                           </span>
                           <strong className="text-[#96601b]">
-                            Surface Mention Only
+                            Limited profile match
                           </strong>
                         </div>
                         <div>
                           <span className="text-[#78716c] block text-xs uppercase font-mono">
-                            Semantic Match
+                            Match method
                           </span>
                           <span className="font-mono text-[#57534e]">
                             {item.match_type} (
@@ -338,13 +352,13 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                       </div>
                       <div>
                         <span className="text-[#78716c] block text-xs uppercase font-mono mb-0.5">
-                          Proof Gap Notice
+                          What to review
                         </span>
                         <p className="text-[#57534e] leading-relaxed">
-                          This skill is listed in your profile keywords or
-                          coursework, but Readi found zero project repositories
-                          or employment highlights demonstrating hands-on
-                          application.
+                          Readi found a possible match in the source shown
+                          above, but it did not meet the strong-evidence
+                          threshold. Confirm the excerpt is accurate and add a
+                          concrete project or experience example if available.
                         </p>
                       </div>
                       <div className="pt-1 flex justify-end">
@@ -356,7 +370,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                           }}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#96601b] hover:underline"
                         >
-                          <Eye className="w-3 h-3" /> Full Inspector Modal
+                          <Eye className="w-3 h-3" /> View evidence details
                           &rarr;
                         </button>
                       </div>
@@ -397,14 +411,13 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
           {/* Empty States */}
           {activeTab === "strong" && strong.length === 0 && (
             <div className="p-8 text-center text-xs text-[#78716c]">
-              No strong verified skills found in this evaluation. Build project
-              evidence to earn full proof credit.
+              No strong profile matches found in this evaluation. Add concrete
+              project or experience details to support more skills.
             </div>
           )}
           {activeTab === "weak" && weak.length === 0 && (
             <div className="p-8 text-center text-xs text-[#2f5d50]">
-              Zero weak unverified skills detected! All matched skills have
-              verified project or experience proof.
+              No limited-evidence matches found in this evaluation.
             </div>
           )}
           {activeTab === "missing" && missing.length === 0 && (

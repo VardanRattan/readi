@@ -185,6 +185,19 @@ def list_analyses(
         missing_count = len(breakdown.get("missing", []))
         weak_count = len(breakdown.get("weak", []))
         strong_count = len(breakdown.get("strong", []))
+        required_gaps = [
+            f"{item['skill']} ({label})"
+            for label, category in (("missing", "missing"), ("limited", "weak"))
+            for item in breakdown.get(category, [])
+            if item.get("tier") == "required"
+        ][:3]
+        required_strengths = list(
+            dict.fromkeys(
+                item["skill"]
+                for item in breakdown.get("strong", [])
+                if item.get("tier") == "required"
+            )
+        )[:3]
 
         summaries.append(
             AnalysisSummary(
@@ -201,6 +214,8 @@ def list_analyses(
                 missing_count=missing_count,
                 weak_count=weak_count,
                 strong_count=strong_count,
+                top_required_gaps=required_gaps,
+                top_required_strengths=required_strengths,
                 created_at=a.created_at,
             )
         )

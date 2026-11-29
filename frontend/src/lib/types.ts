@@ -163,6 +163,8 @@ export interface AnalysisSummary {
   missing_count: number;
   weak_count: number;
   strong_count: number;
+  top_required_gaps: string[];
+  top_required_strengths: string[];
   created_at: string;
 }
 

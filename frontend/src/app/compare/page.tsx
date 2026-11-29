@@ -247,10 +247,29 @@ export default function ComparePage() {
                   </div>
                 </div>
 
+                <div className="space-y-1 text-xs leading-relaxed">
+                  <p>
+                    <span className="font-semibold text-[#b45309]">
+                      Required gaps:
+                    </span>{" "}
+                    {a.top_required_gaps.length
+                      ? a.top_required_gaps.slice(0, 2).join(", ")
+                      : "None surfaced"}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-[#2f5d50]">
+                      Strong requirements:
+                    </span>{" "}
+                    {a.top_required_strengths.length
+                      ? a.top_required_strengths.slice(0, 2).join(", ")
+                      : "No strong required evidence"}
+                  </p>
+                </div>
+
                 <div className="flex items-center justify-between gap-2 pt-1 text-xs">
                   <div className="flex items-center gap-1.5 font-mono text-xs">
                     <span className="text-[#2f5d50]">
-                      {a.strong_count} Proven
+                      {a.strong_count} Strong
                     </span>
                     <span>&middot;</span>
                     <span className="text-[#b45309]">{a.weak_count} Weak</span>
@@ -399,7 +418,7 @@ export default function ComparePage() {
                       <td className="p-4">
                         <div className="flex items-center gap-2 text-xs">
                           <span className="text-[#2f5d50] font-mono">
-                            {a.strong_count} Proven
+                            {a.strong_count} Strong evidence
                           </span>
                           <span>&middot;</span>
                           <span className="text-[#b45309] font-mono">
@@ -409,6 +428,24 @@ export default function ComparePage() {
                           <span className="text-[#b91c1c] font-mono">
                             {a.missing_count} Missing
                           </span>
+                        </div>
+                        <div className="mt-1 space-y-0.5 text-xs leading-relaxed">
+                          <p>
+                            <span className="font-semibold text-[#b45309]">
+                              Required gaps:
+                            </span>{" "}
+                            {a.top_required_gaps.length
+                              ? a.top_required_gaps.join(", ")
+                              : "None surfaced"}
+                          </p>
+                          <p>
+                            <span className="font-semibold text-[#2f5d50]">
+                              Strong evidence:
+                            </span>{" "}
+                            {a.top_required_strengths.length
+                              ? a.top_required_strengths.join(", ")
+                              : "No strong required evidence"}
+                          </p>
                         </div>
                       </td>
                       <td className="p-4">

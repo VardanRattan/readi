@@ -164,6 +164,8 @@ def test_list_analyses_filter_and_compare(client):
     analyses = r.json()
     assert len(analyses) >= 1
     assert all(a["profile_id"] == "preset-aarav-sharma" for a in analyses)
+    assert all(isinstance(a["top_required_gaps"], list) for a in analyses)
+    assert all(isinstance(a["top_required_strengths"], list) for a in analyses)
 
 
 def test_coach_endpoint(client):

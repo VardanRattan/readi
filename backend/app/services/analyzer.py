@@ -105,13 +105,11 @@ def build_evidence_corpus(
 
     unique_tech = list(
         dict.fromkeys(
-            [s.strip().lower() for s in (profile.technical_skills or []) if s.strip()]
+            [s.strip() for s in (profile.technical_skills or []) if s.strip()]
         )
     )
     unique_soft = list(
-        dict.fromkeys(
-            [s.strip().lower() for s in (profile.soft_skills or []) if s.strip()]
-        )
+        dict.fromkeys([s.strip() for s in (profile.soft_skills or []) if s.strip()])
     )
 
     return high_evidence_chunks, unique_tech, unique_soft
@@ -236,57 +234,58 @@ def match_skill_evidence(
             return "weak", 0.50, match_obj, None
 
     # 2. Check Surface-Evidence Corpus (Listed in skills, certs, or education)
+    cert_entries = []
+    for cert in certs:
+        cert_data = cert if isinstance(cert, dict) else cert.model_dump()
+        name = cert_data.get("name", "").strip()
+        if name:
+            issuer = cert_data.get("issuer", "").strip()
+            cert_entries.append(
+                (name.lower(), f"{name} - {issuer}" if issuer else name)
+            )
+
+    education_entries = []
+    for education_item in education:
+        education_data = (
+            education_item
+            if isinstance(education_item, dict)
+            else education_item.model_dump()
+        )
+        field = education_data.get("field", "").strip()
+        degree = education_data.get("degree", "").strip()
+        institution = education_data.get("institution", "").strip()
+        match_text = f"{field} {degree}".strip()
+        if match_text:
+            source_text = " ".join(
+                part for part in (degree, f"in {field}" if field else "", institution)
+                if part
+            )
+            education_entries.append((match_text.lower(), source_text))
+
     surface_categories = [
-        (
-            surface_tech,
-            "skills_list",
-            "Listed in Technical Skills, but no project or internship proof found.",
-        ),
-        (
-            surface_soft,
-            "soft_skills",
-            "Listed in Soft Skills, but no direct project evidence found.",
-        ),
-        (
-            [
-                (
-                    c.get("name", "")
-                    if isinstance(c, dict)
-                    else c.dict().get("name", "")
-                ).lower()
-                for c in certs
-            ],
-            "certifications",
-            "Found in Certifications, but lacks dedicated hands-on project proof.",
-        ),
-        (
-            [
-                (
-                    (e.get("field", "") + " " + e.get("degree", ""))
-                    if isinstance(e, dict)
-                    else (e.dict().get("field", "") + " " + e.dict().get("degree", ""))
-                ).lower()
-                for e in education
-            ],
-            "education",
-            "Mentioned in Academic Education coursework.",
-        ),
+        ([(item.lower(), item) for item in surface_tech], "Technical skills"),
+        ([(item.lower(), item) for item in surface_soft], "Soft skills"),
+        (cert_entries, "Certifications"),
+        (education_entries, "Education"),
     ]
 
-    for items, source, snippet in surface_categories:
-        for surface_item in items:
+    for entries, source in surface_categories:
+        for match_text, snippet in entries:
             for name in all_names:
                 # Exact or boundary match to prevent substring collisions (e.g. "java" matching "javascript", ".js" in "next.js")
-                if name == surface_item or (
-                    len(name) > 1 and term_matches_text(name, surface_item)
+                if name == match_text or (
+                    len(name) > 1 and term_matches_text(name, match_text)
                 ):
+                    evidence_snippet = snippet
+                    if len(evidence_snippet) > 120:
+                        evidence_snippet = evidence_snippet[:117] + "..."
                     match_obj = SkillMatch(
                         skill=skill_name,
                         tier=tier,
                         match_type="exact",
                         confidence=1.0,
                         evidence_source=source,
-                        evidence_snippet=snippet,
+                        evidence_snippet=evidence_snippet,
                     )
                     return "weak", 0.45, match_obj, None
 

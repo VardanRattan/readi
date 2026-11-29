@@ -27,6 +27,10 @@ interface BlueprintData {
   githubProofChecklist: string[];
 }
 
+function resumeBulletTemplate(skill: string): string {
+  return `Built [project or feature] using ${skill} to [solve a specific problem]; validated with [test, demo, or artifact]. Add measurable outcomes only after you have measured them.`;
+}
+
 function generateBlueprint(step: RoadmapStep): BlueprintData {
   const skillLower = step.skill.toLowerCase();
 
@@ -58,8 +62,7 @@ function generateBlueprint(step: RoadmapStep): BlueprintData {
           desc: "Add a GitHub Action that builds, lints, and tests your Docker container on every git push.",
         },
       ],
-      resumeBullet:
-        "Containerized backend microservices using multi-stage Dockerfile and Docker Compose, reducing production image footprint by 65% and standardizing team dev environments.",
+      resumeBullet: resumeBulletTemplate(step.skill),
       githubProofChecklist: [
         "Dockerfile in repo root with multi-stage build",
         "docker-compose.yml testing database connectivity",
@@ -101,8 +104,7 @@ function generateBlueprint(step: RoadmapStep): BlueprintData {
           desc: "Wrap concurrent write operations in database transactions with proper rollback handling.",
         },
       ],
-      resumeBullet:
-        "Architected normalized PostgreSQL relational database with automated Alembic migrations and B-Tree indexing, maintaining sub-15ms p95 query latency across 50k+ records.",
+      resumeBullet: resumeBulletTemplate(step.skill),
       githubProofChecklist: [
         "Schema diagram (ERD) in README.md",
         "Folder of executable SQL/Alembic migration files",
@@ -139,8 +141,7 @@ function generateBlueprint(step: RoadmapStep): BlueprintData {
           desc: "Configure pytest-cov targeting >85% branch coverage with automated GitHub Actions gate.",
         },
       ],
-      resumeBullet:
-        "Implemented automated Pytest testing harness with mocked external services and in-memory test databases, achieving 88% test coverage and zero regression slips in CI.",
+      resumeBullet: resumeBulletTemplate(step.skill),
       githubProofChecklist: [
         "tests/ directory with organized unit and integration suites",
         "Clean pytest run executing in < 5 seconds",
@@ -172,8 +173,7 @@ function generateBlueprint(step: RoadmapStep): BlueprintData {
           desc: "Benchmark API response times with and without Redis caching to quantify speedup.",
         },
       ],
-      resumeBullet:
-        "Integrated Redis caching layer with sliding-window rate limiting, reducing database load by 80% and slashing read latency from 120ms to 8ms.",
+      resumeBullet: resumeBulletTemplate(step.skill),
       githubProofChecklist: [
         "Documented benchmark comparison (Cache Hit vs. Cache Miss latency)",
         "Graceful fallback handling in codebase",
@@ -211,7 +211,7 @@ function generateBlueprint(step: RoadmapStep): BlueprintData {
         desc: `Publish a comprehensive README with architecture diagram, installation commands, and video/live demo link.`,
       },
     ],
-    resumeBullet: `Engineered production-ready solution utilizing ${step.skill}, delivering verifiable project proof with automated tests and clear documentation.`,
+    resumeBullet: resumeBulletTemplate(step.skill),
     githubProofChecklist: [
       `Dedicated repository demonstrating ${step.skill}`,
       "Clear README.md with architecture overview and 1-line setup",
@@ -247,6 +247,10 @@ export function ProjectBlueprintModal({
   if (!step) return null;
 
   const blueprint = generateBlueprint(step);
+  const proofChecklist = [
+    ...blueprint.githubProofChecklist,
+    `Add the completed artifact to your profile as evidence for ${step.skill}.`,
+  ];
 
   return (
     <dialog
@@ -271,9 +275,8 @@ export function ProjectBlueprintModal({
               </span>
             </h3>
             <p className="text-xs text-[#78716c]">
-              Target: Turn{" "}
-              <strong className="text-[#1c1917]">{step.skill}</strong> into
-              verified project proof.
+              Build a reviewable artifact demonstrating{" "}
+              <strong className="text-[#1c1917]">{step.skill}</strong>.
             </p>
           </div>
         </div>
@@ -291,11 +294,21 @@ export function ProjectBlueprintModal({
         {/* Objective Box */}
         <div className="bg-[#f8f6f1] border border-[rgba(28,25,23,0.08)] rounded-xl p-4">
           <span className="text-xs font-bold uppercase tracking-wider text-[#78716c] block mb-1">
-            Recruiter &amp; Tech Lead Objective
+            Build objective
           </span>
           <p className="text-xs text-[#1c1917] leading-relaxed font-medium">
             {blueprint.objective}
           </p>
+          <div className="mt-3 grid gap-2 border-t border-[rgba(28,25,23,0.08)] pt-3">
+            <p className="text-xs text-[#57534e] leading-relaxed">
+              <strong className="text-[#1c1917]">Why it matters:</strong>{" "}
+              {step.why_it_matters}
+            </p>
+            <p className="text-xs text-[#57534e] leading-relaxed">
+              <strong className="text-[#1c1917]">Project to build:</strong>{" "}
+              {step.proof_project}
+            </p>
+          </div>
           <div className="mt-3 flex flex-wrap gap-1.5 items-center">
             <span className="text-xs text-[#78716c] mr-1">
               Recommended Stack:
@@ -340,29 +353,28 @@ export function ProjectBlueprintModal({
           </div>
         </div>
 
-        {/* Ready-to-use STAR Resume Bullet */}
+        {/* Truthful resume bullet template */}
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1c1917]">
             <FileText className="w-4 h-4 text-[#4338ca]" />
-            Resume Proof Bullet (STAR Format)
+            Resume bullet template
           </div>
           <div className="p-3.5 bg-[#e0e7ff]/30 border border-[#4338ca]/20 rounded-xl text-xs text-[#1e1b4b] leading-relaxed font-sans">
             &ldquo;{blueprint.resumeBullet}&rdquo;
           </div>
           <p className="text-xs text-[#78716c]">
-            Tip: Add this bullet to your project section on your resume once
-            verified.
+            Use after completing the work; include measured results only.
           </p>
         </div>
 
-        {/* GitHub Verification Checklist */}
+        {/* Proof Checklist */}
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1c1917]">
             <ShieldCheck className="w-4 h-4 text-[#2f5d50]" />
-            GitHub Repository Proof Checklist
+            Proof to collect
           </div>
           <div className="bg-[#f8f6f1] border border-[rgba(28,25,23,0.08)] rounded-xl p-3.5 space-y-2">
-            {blueprint.githubProofChecklist.map((item, idx) => (
+            {proofChecklist.map((item, idx) => (
               <div
                 key={idx}
                 className="flex items-center gap-2 text-xs text-[#1c1917]"

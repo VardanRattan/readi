@@ -333,6 +333,8 @@ class AnalysisSummary(BaseModel):
     missing_count: int
     weak_count: int
     strong_count: int
+    top_required_gaps: List[str] = []
+    top_required_strengths: List[str] = []
     created_at: datetime
 
 
