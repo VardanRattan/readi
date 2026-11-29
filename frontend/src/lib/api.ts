@@ -16,11 +16,15 @@ const API_BASE =
     ? ""
     : process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8002";
 
-async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
+async function request<T>(
+  endpoint: string,
+  options?: RequestInit & { timeoutMs?: number },
+): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    const timeoutMs = options?.timeoutMs ?? 30000;
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
     const res = await fetch(url, {
       ...options,
@@ -166,6 +170,7 @@ export const api = {
   coachAnalysis: (analysisId: string) =>
     request<Analysis>(`/api/analyses/${analysisId}/coach`, {
       method: "POST",
+      timeoutMs: 45000,
     }),
 
   parseResumeText: (rawText: string) =>

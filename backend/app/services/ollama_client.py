@@ -66,10 +66,10 @@ Respond with ONLY valid JSON with this exact schema:
     # Check available models in Ollama (prefer qwen2.5:3b, then qwen2.5:1.5b)
     target_model = settings.OLLAMA_MODEL
     try:
-        async with httpx.AsyncClient(timeout=8.0, trust_env=False) as client:
+        async with httpx.AsyncClient(timeout=25.0, trust_env=False) as client:
             # Check tags to confirm model availability
             tags_resp = await client.get(
-                f"{settings.OLLAMA_BASE_URL}/api/tags", timeout=1.5
+                f"{settings.OLLAMA_BASE_URL}/api/tags", timeout=3.0
             )
             if tags_resp.status_code == 200:
                 available_models = [
@@ -88,9 +88,10 @@ Respond with ONLY valid JSON with this exact schema:
                 "prompt": prompt,
                 "stream": False,
                 "format": "json",
+                "keep_alive": "60m",
                 "options": {
-                    "num_ctx": 4096,
-                    "num_predict": 800,
+                    "num_ctx": 2048,
+                    "num_predict": 400,
                     "temperature": 0.4,
                 },
             }
@@ -98,7 +99,7 @@ Respond with ONLY valid JSON with this exact schema:
             resp = await client.post(
                 f"{settings.OLLAMA_BASE_URL}/api/generate",
                 json=payload,
-                timeout=6.5,
+                timeout=20.0,
             )
 
             if resp.status_code == 200:
