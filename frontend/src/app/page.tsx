@@ -93,10 +93,6 @@ export default function WorkspaceHome() {
         <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#f8f6f1]/20 via-transparent via-50% to-[#f8f6f1]" />
 
         <div className="home-hero-copy">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(47,93,80,0.18)] bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#2f5d50] mb-4">
-            <span className="size-1.5 rounded-full bg-[#2f5d50]" />
-            Evidence-First Career Diagnostics
-          </div>
           <h1 id="home-title" className="home-hero-title">
             Know if you&apos;re job-ready.
             <br />
