@@ -280,7 +280,7 @@ function AnalysisDashboardContent({ id }: { id: string }) {
 
       {/* Sibling Role Switcher Strip */}
       {siblingAnalyses.length > 1 && (
-        <div className="p-3 bg-white border border-[rgba(28,25,23,0.08)] rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+        <div className="p-3 bg-white/90 border border-[rgba(28,25,23,0.08)] rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-[#1c1917] flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-[#2f5d50]" />
@@ -291,14 +291,14 @@ function AnalysisDashboardContent({ id }: { id: string }) {
                 <Link
                   key={s.id}
                   href={`/analysis/${s.id}`}
-                  className={`px-2.5 py-1 rounded-lg border text-xs transition-colors ${
+                  className={`px-3 py-1 rounded-xl border text-xs font-medium transition-all ${
                     s.id === analysis.id
-                      ? "bg-[#eaf1ee] text-[#2f5d50] border-[#2f5d50]/30 font-bold"
-                      : "bg-[#f8f6f1] text-[#57534e] hover:text-[#1c1917] border-[rgba(28,25,23,0.1)]"
+                      ? "bg-[#2f5d50] text-[#f8f6f1] border-[#2f5d50] font-bold shadow-2xs"
+                      : "bg-[#f8f6f1] text-[#57534e] hover:text-[#1c1917] hover:bg-[#efece4] border-[rgba(28,25,23,0.1)]"
                   }`}
                 >
                   {s.jd_title} (
-                  <span className="font-mono font-semibold">
+                  <span className="font-mono font-bold">
                     {s.job_readiness_score.toFixed(0)}%
                   </span>
                   )

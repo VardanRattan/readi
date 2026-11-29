@@ -53,7 +53,7 @@ export function SkillDiagnosisTabs({
   return (
     <>
       <div className="diagnosis-panel bg-white border border-[rgba(28,25,23,0.09)] rounded-2xl shadow-2xs overflow-hidden">
-        {/* Header and Filter Tabs */}
+        {/* Header: Title and Actions */}
         <div className="p-5 border-b border-[rgba(28,25,23,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-bold text-[#1c1917]">
@@ -65,12 +65,11 @@ export function SkillDiagnosisTabs({
             </p>
           </div>
 
-          {/* Tab Buttons & Expand All */}
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
             <button
               type="button"
               onClick={onEditProfile}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2f5d50] hover:underline"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#2f5d50] bg-[#eaf1ee] hover:bg-[#dbe7e2] border border-[#2f5d50]/20 rounded-xl transition-colors cursor-pointer"
             >
               <PencilLine className="w-3.5 h-3.5" />
               Correct profile
@@ -78,77 +77,80 @@ export function SkillDiagnosisTabs({
             <button
               type="button"
               onClick={toggleAll}
-              className="px-2.5 py-1 text-xs font-semibold text-[#57534e] hover:text-[#1c1917] bg-[#f8f6f1] border border-[rgba(28,25,23,0.1)] rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden"
+              className="px-3 py-1.5 text-xs font-semibold text-[#57534e] hover:text-[#1c1917] bg-[#f8f6f1] hover:bg-[#ede8dc] border border-[rgba(28,25,23,0.1)] rounded-xl transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden"
             >
               {expandedSkills.size > 0 ? "Collapse All" : "Expand All"}
             </button>
+          </div>
+        </div>
 
-            <div
-              role="tablist"
-              aria-label="Skill evidence categories"
-              className="inline-flex bg-[#f1ede4] p-1 rounded-xl text-xs font-semibold overflow-x-auto max-w-full"
+        {/* Dedicated Tab Bar Row */}
+        <div className="px-5 py-2.5 bg-[#fbfaf8] border-b border-[rgba(28,25,23,0.06)] flex items-center overflow-x-auto">
+          <div
+            role="tablist"
+            aria-label="Skill evidence categories"
+            className="inline-flex bg-[#f1ede4] p-1 rounded-xl text-xs font-semibold gap-0.5"
+          >
+            <button
+              type="button"
+              id="tab-all"
+              role="tab"
+              aria-selected={activeTab === "all"}
+              aria-controls="skills-diagnosis-panel"
+              onClick={() => setActiveTab("all")}
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
+                activeTab === "all"
+                  ? "bg-white text-[#1c1917] shadow-2xs font-bold"
+                  : "text-[#57534e] hover:text-[#1c1917]"
+              }`}
             >
-              <button
-                type="button"
-                id="tab-all"
-                role="tab"
-                aria-selected={activeTab === "all"}
-                aria-controls="skills-diagnosis-panel"
-                onClick={() => setActiveTab("all")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
-                  activeTab === "all"
-                    ? "bg-white text-[#1c1917] shadow-2xs"
-                    : "text-[#57534e] hover:text-[#1c1917]"
-                }`}
-              >
-                All ({strong.length + weak.length + missing.length})
-              </button>
-              <button
-                type="button"
-                id="tab-strong"
-                role="tab"
-                aria-selected={activeTab === "strong"}
-                aria-controls="skills-diagnosis-panel"
-                onClick={() => setActiveTab("strong")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
-                  activeTab === "strong"
-                    ? "bg-white text-[#2f5d50] shadow-2xs"
-                    : "text-[#57534e] hover:text-[#2f5d50]"
-                }`}
-              >
-                Strong ({strong.length})
-              </button>
-              <button
-                type="button"
-                id="tab-weak"
-                role="tab"
-                aria-selected={activeTab === "weak"}
-                aria-controls="skills-diagnosis-panel"
-                onClick={() => setActiveTab("weak")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
-                  activeTab === "weak"
-                    ? "bg-white text-[#b45309] shadow-2xs"
-                    : "text-[#57534e] hover:text-[#b45309]"
-                }`}
-              >
-                Weak ({weak.length})
-              </button>
-              <button
-                type="button"
-                id="tab-missing"
-                role="tab"
-                aria-selected={activeTab === "missing"}
-                aria-controls="skills-diagnosis-panel"
-                onClick={() => setActiveTab("missing")}
-                className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
-                  activeTab === "missing"
-                    ? "bg-white text-[#b91c1c] shadow-2xs"
-                    : "text-[#57534e] hover:text-[#b91c1c]"
-                }`}
-              >
-                Missing ({missing.length})
-              </button>
-            </div>
+              All ({strong.length + weak.length + missing.length})
+            </button>
+            <button
+              type="button"
+              id="tab-strong"
+              role="tab"
+              aria-selected={activeTab === "strong"}
+              aria-controls="skills-diagnosis-panel"
+              onClick={() => setActiveTab("strong")}
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
+                activeTab === "strong"
+                  ? "bg-white text-[#2f5d50] shadow-2xs font-bold"
+                  : "text-[#57534e] hover:text-[#2f5d50]"
+              }`}
+            >
+              Strong evidence ({strong.length})
+            </button>
+            <button
+              type="button"
+              id="tab-weak"
+              role="tab"
+              aria-selected={activeTab === "weak"}
+              aria-controls="skills-diagnosis-panel"
+              onClick={() => setActiveTab("weak")}
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
+                activeTab === "weak"
+                  ? "bg-white text-[#b45309] shadow-2xs font-bold"
+                  : "text-[#57534e] hover:text-[#b45309]"
+              }`}
+            >
+              Limited evidence ({weak.length})
+            </button>
+            <button
+              type="button"
+              id="tab-missing"
+              role="tab"
+              aria-selected={activeTab === "missing"}
+              aria-controls="skills-diagnosis-panel"
+              onClick={() => setActiveTab("missing")}
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden ${
+                activeTab === "missing"
+                  ? "bg-white text-[#b91c1c] shadow-2xs font-bold"
+                  : "text-[#57534e] hover:text-[#b91c1c]"
+              }`}
+            >
+              Missing ({missing.length})
+            </button>
           </div>
         </div>
 
@@ -177,44 +179,47 @@ export function SkillDiagnosisTabs({
                     }
                   }}
                 >
-                  <div className="flex items-start gap-3.5">
-                    <CheckCircle2 className="w-5 h-5 text-[#2f5d50] shrink-0 mt-0.5" />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="font-bold text-sm text-[#1c1917] group-hover:text-[#2f5d50] transition-colors">
-                          {item.skill}
-                        </span>
-                        <Badge variant="strong" className="text-xs uppercase">
-                          Strong evidence
-                        </Badge>
-                        <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
-                          {item.tier}
-                        </span>
-                        <span className="text-xs font-mono text-[#78716c]">
-                          Match: {item.match_type}{" "}
-                          {item.confidence < 1.0
-                            ? `(${Math.round(item.confidence * 100)}%)`
-                            : ""}
-                        </span>
-                        <div className="ml-auto flex items-center gap-2 text-xs text-[#78716c]">
-                          <span className="hidden sm:inline text-xs">
-                            {isExpanded ? "Collapse" : "Expand"}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <CheckCircle2 className="w-5 h-5 text-[#2f5d50] shrink-0 mt-0.5" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="font-bold text-sm text-[#1c1917] group-hover:text-[#2f5d50] transition-colors">
+                            {item.skill}
                           </span>
-                          <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-200 ${
-                              isExpanded ? "transform rotate-180" : ""
-                            }`}
-                          />
+                          <Badge variant="strong" className="text-xs uppercase">
+                            Strong evidence
+                          </Badge>
+                          <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
+                            {item.tier}
+                          </span>
+                          <span className="text-xs font-mono text-[#78716c]">
+                            Match: {item.match_type}{" "}
+                            {item.confidence < 1.0
+                              ? `(${Math.round(item.confidence * 100)}%)`
+                              : ""}
+                          </span>
+                        </div>
+
+                        {/* Inline source evidence */}
+                        <div className="text-xs text-[#24493f] bg-[#eaf1ee]/70 border border-[#2f5d50]/15 rounded-lg px-2.5 py-1.5 mt-1 leading-relaxed">
+                          <span className="font-semibold text-[#1c1917]">
+                            {item.evidence_source}:
+                          </span>{" "}
+                          {item.evidence_snippet}
                         </div>
                       </div>
+                    </div>
 
-                      {/* Inline source evidence */}
-                      <div className="text-xs text-[#24493f] bg-[#eaf1ee]/70 border border-[#2f5d50]/15 rounded-lg px-2.5 py-1.5 mt-1 leading-relaxed">
-                        <span className="font-semibold text-[#1c1917]">
-                          {item.evidence_source}:
-                        </span>{" "}
-                        {item.evidence_snippet}
-                      </div>
+                    <div className="flex items-center gap-1.5 text-xs text-[#78716c] shrink-0 pt-0.5">
+                      <span className="hidden sm:inline text-xs font-medium">
+                        {isExpanded ? "Collapse" : "Expand"}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          isExpanded ? "transform rotate-180" : ""
+                        }`}
+                      />
                     </div>
                   </div>
 
@@ -287,44 +292,47 @@ export function SkillDiagnosisTabs({
                     }
                   }}
                 >
-                  <div className="flex items-start gap-3.5">
-                    <AlertTriangle className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="font-bold text-sm text-[#1c1917] group-hover:text-[#b45309] transition-colors">
-                          {item.skill}
-                        </span>
-                        <Badge variant="weak" className="text-xs uppercase">
-                          Limited evidence
-                        </Badge>
-                        <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
-                          {item.tier}
-                        </span>
-                        <span className="text-xs font-mono text-[#78716c]">
-                          Match: {item.match_type}{" "}
-                          {item.confidence < 1.0
-                            ? `(${Math.round(item.confidence * 100)}%)`
-                            : ""}
-                        </span>
-                        <div className="ml-auto flex items-center gap-2 text-xs text-[#78716c]">
-                          <span className="hidden sm:inline text-xs">
-                            {isExpanded ? "Collapse" : "Expand"}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <AlertTriangle className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="font-bold text-sm text-[#1c1917] group-hover:text-[#b45309] transition-colors">
+                            {item.skill}
                           </span>
-                          <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-200 ${
-                              isExpanded ? "transform rotate-180" : ""
-                            }`}
-                          />
+                          <Badge variant="weak" className="text-xs uppercase">
+                            Limited evidence
+                          </Badge>
+                          <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
+                            {item.tier}
+                          </span>
+                          <span className="text-xs font-mono text-[#78716c]">
+                            Match: {item.match_type}{" "}
+                            {item.confidence < 1.0
+                              ? `(${Math.round(item.confidence * 100)}%)`
+                              : ""}
+                          </span>
+                        </div>
+
+                        {/* Inline Evidence Line */}
+                        <div className="text-xs text-[#96601b] bg-[#fbf3e6] border border-[#96601b]/20 rounded-lg px-2.5 py-1.5 mt-1 leading-relaxed">
+                          <span className="font-semibold text-[#1c1917]">
+                            {item.evidence_source}:
+                          </span>{" "}
+                          {item.evidence_snippet}
                         </div>
                       </div>
+                    </div>
 
-                      {/* Inline Evidence Line */}
-                      <div className="text-xs text-[#96601b] bg-[#fbf3e6] border border-[#96601b]/20 rounded-lg px-2.5 py-1.5 mt-1 leading-relaxed">
-                        <span className="font-semibold text-[#1c1917]">
-                          {item.evidence_source}:
-                        </span>{" "}
-                        {item.evidence_snippet}
-                      </div>
+                    <div className="flex items-center gap-1.5 text-xs text-[#78716c] shrink-0 pt-0.5">
+                      <span className="hidden sm:inline text-xs font-medium">
+                        {isExpanded ? "Collapse" : "Expand"}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          isExpanded ? "transform rotate-180" : ""
+                        }`}
+                      />
                     </div>
                   </div>
 

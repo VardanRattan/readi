@@ -247,23 +247,50 @@ export default function ComparePage() {
                   </div>
                 </div>
 
-                <div className="space-y-1 text-xs leading-relaxed">
-                  <p>
-                    <span className="font-semibold text-[#b45309]">
+                <div className="p-3 bg-[#f8f6f1] rounded-xl border border-[rgba(28,25,23,0.06)] space-y-2 text-xs">
+                  <div>
+                    <span className="font-semibold text-[#b45309] block text-[11px] mb-1">
                       Required gaps:
-                    </span>{" "}
-                    {a.top_required_gaps.length
-                      ? a.top_required_gaps.slice(0, 2).join(", ")
-                      : "None surfaced"}
-                  </p>
-                  <p>
-                    <span className="font-semibold text-[#2f5d50]">
+                    </span>
+                    {a.top_required_gaps && a.top_required_gaps.length > 0 ? (
+                      <div className="flex flex-wrap gap-1">
+                        {a.top_required_gaps.map((gap, i) => (
+                          <span
+                            key={i}
+                            className="text-[11px] bg-[#fbf3e6] text-[#96601b] border border-[#96601b]/20 px-2 py-0.5 rounded-md font-medium"
+                          >
+                            {gap}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-[#78716c] italic">
+                        None surfaced
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <span className="font-semibold text-[#2f5d50] block text-[11px] mb-1">
                       Strong requirements:
-                    </span>{" "}
-                    {a.top_required_strengths.length
-                      ? a.top_required_strengths.slice(0, 2).join(", ")
-                      : "No strong required evidence"}
-                  </p>
+                    </span>
+                    {a.top_required_strengths &&
+                    a.top_required_strengths.length > 0 ? (
+                      <div className="flex flex-wrap gap-1">
+                        {a.top_required_strengths.map((str, i) => (
+                          <span
+                            key={i}
+                            className="text-[11px] bg-[#eaf1ee] text-[#24493f] border border-[#2f5d50]/20 px-2 py-0.5 rounded-md font-medium"
+                          >
+                            {str}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-[#78716c] italic">
+                        No strong required evidence
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 pt-1 text-xs">
@@ -311,7 +338,7 @@ export default function ComparePage() {
                 <thead>
                   <tr className="bg-[#f8f6f1] border-b border-[rgba(28,25,23,0.08)] text-[#78716c] uppercase tracking-wider text-xs font-semibold">
                     <th
-                      className="p-4 cursor-pointer hover:text-[#1c1917] select-none"
+                      className="p-4 min-w-[210px] cursor-pointer hover:text-[#1c1917] select-none"
                       onClick={() => handleSort("title")}
                     >
                       <div className="flex items-center gap-1.5">
@@ -327,12 +354,12 @@ export default function ComparePage() {
                         )}
                       </div>
                     </th>
-                    <th className="p-4">Level</th>
+                    <th className="p-4 w-20 text-center">Level</th>
                     <th
-                      className="p-4 cursor-pointer hover:text-[#1c1917] select-none"
+                      className="p-4 w-28 text-center cursor-pointer hover:text-[#1c1917] select-none"
                       onClick={() => handleSort("compat")}
                     >
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center justify-center gap-1.5">
                         <span>Compatibility</span>
                         {sortBy === "compat" ? (
                           sortDir === "asc" ? (
@@ -346,10 +373,10 @@ export default function ComparePage() {
                       </div>
                     </th>
                     <th
-                      className="p-4 cursor-pointer hover:text-[#1c1917] select-none"
+                      className="p-4 w-28 text-center cursor-pointer hover:text-[#1c1917] select-none"
                       onClick={() => handleSort("readiness")}
                     >
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center justify-center gap-1.5">
                         <span>Readiness</span>
                         {sortBy === "readiness" ? (
                           sortDir === "asc" ? (
@@ -362,12 +389,14 @@ export default function ComparePage() {
                         )}
                       </div>
                     </th>
-                    <th className="p-4">Proof Breakdown</th>
+                    <th className="p-4 min-w-[280px]">
+                      Proof &amp; Requirements Breakdown
+                    </th>
                     <th
-                      className="p-4 cursor-pointer hover:text-[#1c1917] select-none"
+                      className="p-4 w-36 text-center cursor-pointer hover:text-[#1c1917] select-none"
                       onClick={() => handleSort("verdict")}
                     >
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center justify-center gap-1.5">
                         <span>Verdict</span>
                         {sortBy === "verdict" ? (
                           sortDir === "asc" ? (
@@ -380,7 +409,7 @@ export default function ComparePage() {
                         )}
                       </div>
                     </th>
-                    <th className="p-4 text-right">Actions</th>
+                    <th className="p-4 w-28 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[rgba(28,25,23,0.08)]">
@@ -389,7 +418,7 @@ export default function ComparePage() {
                       key={a.id}
                       className="hover:bg-[#faf8f5] transition-colors"
                     >
-                      <td className="p-4">
+                      <td className="p-4 min-w-[210px]">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-sm text-[#1c1917]">
                             {a.jd_title}
@@ -404,51 +433,75 @@ export default function ComparePage() {
                           {a.jd_company}
                         </div>
                       </td>
-                      <td className="p-4">
+                      <td className="p-4 w-20 text-center">
                         <Badge variant="neutral" className="capitalize text-xs">
                           {a.jd_level}
                         </Badge>
                       </td>
-                      <td className="p-4 font-mono font-bold text-sm text-[#1c1917] num-tabular">
+                      <td className="p-4 w-28 text-center font-mono font-bold text-sm text-[#1c1917] num-tabular">
                         {a.jd_compatibility_score.toFixed(1)}%
                       </td>
-                      <td className="p-4 font-mono font-bold text-sm text-[#2f5d50] num-tabular">
+                      <td className="p-4 w-28 text-center font-mono font-bold text-sm text-[#2f5d50] num-tabular">
                         {a.job_readiness_score.toFixed(1)}%
                       </td>
-                      <td className="p-4">
-                        <div className="flex items-center gap-2 text-xs">
-                          <span className="text-[#2f5d50] font-mono">
-                            {a.strong_count} Strong evidence
+                      <td className="p-4 min-w-[280px]">
+                        <div className="flex items-center gap-2 text-xs font-mono mb-2">
+                          <span className="text-[#2f5d50] font-semibold">
+                            {a.strong_count} Strong
                           </span>
-                          <span>&middot;</span>
-                          <span className="text-[#b45309] font-mono">
+                          <span className="text-[#a8a29e]">&middot;</span>
+                          <span className="text-[#b45309] font-semibold">
                             {a.weak_count} Weak
                           </span>
-                          <span>&middot;</span>
-                          <span className="text-[#b91c1c] font-mono">
+                          <span className="text-[#a8a29e]">&middot;</span>
+                          <span className="text-[#b91c1c] font-semibold">
                             {a.missing_count} Missing
                           </span>
                         </div>
-                        <div className="mt-1 space-y-0.5 text-xs leading-relaxed">
-                          <p>
-                            <span className="font-semibold text-[#b45309]">
-                              Required gaps:
-                            </span>{" "}
-                            {a.top_required_gaps.length
-                              ? a.top_required_gaps.join(", ")
-                              : "None surfaced"}
-                          </p>
-                          <p>
-                            <span className="font-semibold text-[#2f5d50]">
-                              Strong evidence:
-                            </span>{" "}
-                            {a.top_required_strengths.length
-                              ? a.top_required_strengths.join(", ")
-                              : "No strong required evidence"}
-                          </p>
+                        <div className="space-y-1.5 text-xs">
+                          <div className="flex flex-wrap items-center gap-1">
+                            <span className="text-[10px] font-mono uppercase font-bold text-[#b45309] mr-0.5">
+                              Gaps:
+                            </span>
+                            {a.top_required_gaps &&
+                            a.top_required_gaps.length > 0 ? (
+                              a.top_required_gaps.map((gap, i) => (
+                                <span
+                                  key={i}
+                                  className="text-[11px] bg-[#fbf3e6] text-[#96601b] border border-[#96601b]/20 px-1.5 py-0.5 rounded-md font-medium"
+                                >
+                                  {gap}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="text-[11px] text-[#78716c] italic">
+                                None surfaced
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1">
+                            <span className="text-[10px] font-mono uppercase font-bold text-[#2f5d50] mr-0.5">
+                              Strong:
+                            </span>
+                            {a.top_required_strengths &&
+                            a.top_required_strengths.length > 0 ? (
+                              a.top_required_strengths.map((str, i) => (
+                                <span
+                                  key={i}
+                                  className="text-[11px] bg-[#eaf1ee] text-[#24493f] border border-[#2f5d50]/20 px-1.5 py-0.5 rounded-md font-medium"
+                                >
+                                  {str}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="text-[11px] text-[#78716c] italic">
+                                No strong required evidence
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </td>
-                      <td className="p-4">
+                      <td className="p-4 w-36 text-center">
                         <Badge
                           variant={
                             a.decision_verdict === "Ready to Apply"
