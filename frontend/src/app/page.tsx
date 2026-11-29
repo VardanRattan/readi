@@ -98,10 +98,6 @@ export default function WorkspaceHome() {
             <br />
             <em>Before you apply.</em>
           </h1>
-          <p>
-            See which role requirements your experience supports, where proof is
-            missing, and what to build next.
-          </p>
           <div className="home-hero-actions">
             <Button
               onClick={() => handleFastPathDemo()}
