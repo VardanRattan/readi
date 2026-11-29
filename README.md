@@ -46,9 +46,16 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
+# Configure email OTP auth locally; see backend/.env.example.
+cp .env.example .env.local
+# Generate a random AUTH_SECRET with: python -c 'import secrets; print(secrets.token_urlsafe(32))'
+
 # Start FastAPI backend on port 8002
-uvicorn app.main:app --host 127.0.0.1 --port 8002
+uvicorn app.main:app --host 127.0.0.1 --port 8002 --env-file .env.local
 ```
+
+Set `AUTH_ALLOWED_EMAILS` and local SMTP settings in `backend/.env.local`.
+Allowlisted addresses share this local workspace. Never commit SMTP credentials.
 
 ### 2. Frontend Setup
 

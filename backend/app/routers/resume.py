@@ -1,9 +1,12 @@
 import os
-from fastapi import APIRouter, UploadFile, File, HTTPException, status
+from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status
+from app.routers.auth import require_auth
 from app.models import ResumeParseOut, ResumeParseTextIn, ProfileDraft
 from app.services.resume_parser import parse_resume_text, parse_resume_file
 
-router = APIRouter(prefix="/api/resume", tags=["resume"])
+router = APIRouter(
+    prefix="/api/resume", tags=["resume"], dependencies=[Depends(require_auth)]
+)
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 

@@ -3,6 +3,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 from app.database import get_session
+from app.routers.auth import require_auth
 from app.models import (
     Analysis,
     Profile,
@@ -21,7 +22,11 @@ from app.services.analyzer import run_analysis
 from app.services.embedding_engine import get_embedding_engine
 from app.services.jd_parser import parse_job_description
 
-router = APIRouter(prefix="/api/analyses", tags=["analyses"])
+router = APIRouter(
+    prefix="/api/analyses",
+    tags=["analyses"],
+    dependencies=[Depends(require_auth)],
+)
 
 
 def build_analysis_out(

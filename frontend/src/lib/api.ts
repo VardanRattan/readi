@@ -28,6 +28,7 @@ async function request<T>(
 
     const res = await fetch(url, {
       ...options,
+      credentials: "same-origin",
       signal: options?.signal || controller.signal,
       headers: {
         ...(options?.headers || {}),
@@ -80,8 +81,34 @@ export interface JdInputPayload {
   level?: string;
 }
 
+export interface AuthSessionStatus {
+  authenticated: boolean;
+  email?: string | null;
+}
+
 export const api = {
   getHealth: () => request<HealthResponse>("/api/health"),
+
+  getAuthSession: () => request<AuthSessionStatus>("/api/auth/session"),
+
+  requestEmailOtp: (email: string) =>
+    request<{ message: string }>("/api/auth/request-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    }),
+
+  verifyEmailOtp: (email: string, code: string) =>
+    request<AuthSessionStatus>("/api/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, code }),
+    }),
+
+  logout: () =>
+    request<AuthSessionStatus>("/api/auth/logout", {
+      method: "POST",
+    }),
 
   getTaxonomySkills: async (): Promise<TaxonomySkill[]> => {
     const res = await request<{ skills: TaxonomySkill[] }>(

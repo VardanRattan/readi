@@ -168,6 +168,35 @@ class Analysis(SQLModel, table=True):
     created_at: datetime = Field(default_factory=utc_now)
 
 
+class AuthUser(SQLModel, table=True):
+    __tablename__ = "auth_users"
+
+    email: str = Field(primary_key=True)
+    created_at: int
+
+
+class AuthOtpChallenge(SQLModel, table=True):
+    __tablename__ = "auth_otp_challenges"
+
+    email: str = Field(primary_key=True)
+    code_hash: str
+    salt: str
+    expires_at: int
+    last_sent_at: int
+    window_started_at: int
+    sent_count: int = 1
+    attempts: int = 0
+
+
+class AuthSession(SQLModel, table=True):
+    __tablename__ = "auth_sessions"
+
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+    user_email: str = Field(index=True)
+    token_hash: str = Field(index=True, unique=True)
+    expires_at: int
+
+
 # --- API Request and Response Schemas ---
 
 

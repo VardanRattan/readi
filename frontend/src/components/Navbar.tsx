@@ -7,6 +7,7 @@ import { useWorkspace } from "@/context/WorkspaceContext";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowUpRight, Check, ChevronDown, Menu, Plus, X } from "lucide-react";
 import { ReadiMark } from "@/components/ReadiMark";
+import { api } from "@/lib/api";
 
 const navLinks = [
   { href: "/", label: "Workspace" },
@@ -23,6 +24,7 @@ export function Navbar() {
     activeProfile,
     setActiveProfileId,
     isLoadingProfiles,
+    showToast,
   } = useWorkspace();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -44,6 +46,18 @@ export function Navbar() {
 
   const presets = profiles.filter((profile) => profile.is_preset);
   const customs = profiles.filter((profile) => !profile.is_preset);
+
+  async function handleSignOut() {
+    try {
+      await api.logout();
+      window.location.replace("/login");
+    } catch (error: unknown) {
+      showToast(
+        error instanceof Error ? error.message : "Could not sign out.",
+        "error",
+      );
+    }
+  }
 
   return (
     <header className="site-header">
@@ -194,6 +208,14 @@ export function Navbar() {
 
           <button
             type="button"
+            className="header-signout"
+            onClick={handleSignOut}
+          >
+            Sign out
+          </button>
+
+          <button
+            type="button"
             className="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
@@ -226,6 +248,13 @@ export function Navbar() {
               <ArrowUpRight size={15} />
             </Link>
           ))}
+          <button
+            type="button"
+            className="header-signout mobile-signout"
+            onClick={handleSignOut}
+          >
+            Sign out
+          </button>
         </nav>
       )}
     </header>

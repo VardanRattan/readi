@@ -3,11 +3,14 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 from app.database import get_session
+from app.routers.auth import require_auth
 from app.models import JobDescription, JobDescriptionCreate, JobDescriptionOut
 from app.services.jd_parser import parse_job_description
 from app.services.seed import PRESET_JD_ORDER
 
-router = APIRouter(prefix="/api/jds", tags=["job_descriptions"])
+router = APIRouter(
+    prefix="/api/jds", tags=["job_descriptions"], dependencies=[Depends(require_auth)]
+)
 
 
 @router.get("", response_model=List[JobDescriptionOut])

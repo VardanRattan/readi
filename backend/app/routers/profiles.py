@@ -3,10 +3,13 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 from app.database import get_session
+from app.routers.auth import require_auth
 from app.models import Profile, ProfileCreate, ProfileUpdate, ProfileOut, utc_now
 from app.services.seed import seed_database, PRESET_PROFILE_ORDER
 
-router = APIRouter(prefix="/api/profiles", tags=["profiles"])
+router = APIRouter(
+    prefix="/api/profiles", tags=["profiles"], dependencies=[Depends(require_auth)]
+)
 
 
 @router.get("", response_model=List[ProfileOut])

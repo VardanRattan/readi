@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import "./globals.css";
-import { WorkspaceProvider } from "@/context/WorkspaceContext";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { AuthShell } from "@/components/AuthShell";
 
 export const metadata: Metadata = {
   title: "Readi — Evidence-first career studio",
@@ -38,29 +35,7 @@ export default function RootLayout({
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#f8f6f1]/10 to-[#f8f6f1]/25 pointer-events-none" />
         </div>
 
-        <WorkspaceProvider>
-          <div className="relative z-10 flex min-h-screen flex-col">
-            <Suspense
-              fallback={
-                <div className="h-[70px] border-b border-[rgba(28,25,23,0.09)]" />
-              }
-            >
-              <Navbar />
-            </Suspense>
-            <main className="workspace-main flex-1">
-              <Suspense
-                fallback={
-                  <div className="loading-state" role="status">
-                    Preparing your workspace…
-                  </div>
-                }
-              >
-                {children}
-              </Suspense>
-            </main>
-            <Footer />
-          </div>
-        </WorkspaceProvider>
+        <AuthShell>{children}</AuthShell>
       </body>
     </html>
   );
