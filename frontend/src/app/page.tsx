@@ -8,7 +8,6 @@ import { api } from "@/lib/api";
 import { AnalysisSummary } from "@/lib/types";
 import { PersonaCard } from "@/components/PersonaCard";
 import { ProofComparisonPreview } from "@/components/ProofComparisonPreview";
-import { JudgeDemoGuide } from "@/components/JudgeDemoGuide";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { StatusBanner } from "@/components/ui/StatusBanner";
@@ -152,11 +151,6 @@ export default function WorkspaceHome() {
             </p>
           </article>
         </div>
-      </section>
-
-      {/* 3-Minute Judge Tour */}
-      <section aria-label="3-Minute Judge and Evaluator Demo Tour">
-        <JudgeDemoGuide />
       </section>
 
       <section aria-labelledby="personas-title">

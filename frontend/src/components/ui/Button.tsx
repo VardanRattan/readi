@@ -39,7 +39,7 @@ export function Button({
   return (
     <button
       disabled={disabled || isLoading}
-      className={`inline-flex items-center justify-center transition-all cursor-pointer select-none active:scale-[0.99] disabled:pointer-events-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center transition-all duration-200 ease-out hover:-translate-y-0.5 cursor-pointer select-none active:translate-y-0 active:scale-[0.99] disabled:pointer-events-none disabled:hover:translate-y-0 ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
       {...props}
     >
       {isLoading && (

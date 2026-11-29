@@ -16,7 +16,7 @@ Readi goes beyond basic keyword matching. It analyzes candidate profiles and res
   - **Overall Job Readiness Score:** Holistic assessment across 6 career pillars.
 - **Personalized Roadmap & Proof Projects:** Actionable mini-projects designed to generate concrete portfolio evidence.
 - **Interactive "What-If" Simulator:** Real-time preview of projected score improvements as roadmap milestones are completed.
-- **Judge & Demo Ready:** Instant fast-path demo scenarios pre-loaded with diverse personas and job roles.
+- **Pre-loaded Personas & Roles:** Instant fast-path scenarios pre-loaded with diverse candidate profiles and job roles.
 
 ---
 

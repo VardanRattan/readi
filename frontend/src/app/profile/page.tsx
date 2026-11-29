@@ -609,8 +609,8 @@ export default function ProfilePage() {
             <span>
               <strong>Demo Preset Locked.</strong>{" "}
               <em>{activeProfile?.full_name}</em> is a calibrated reference
-              baseline for hackathon judging. All fields below are locked.
-              Duplicate it to make edits or customize.
+              profile. All fields below are locked. Duplicate it to make edits
+              or customize.
             </span>
           </div>
           <Button
