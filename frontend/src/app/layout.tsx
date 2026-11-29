@@ -18,27 +18,48 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="app-body antialiased min-h-screen flex flex-col">
-        <WorkspaceProvider>
-          <Suspense
-            fallback={
-              <div className="h-[70px] border-b border-[rgba(28,25,23,0.09)]" />
-            }
+      <body className="app-body antialiased min-h-screen flex flex-col relative">
+        {/* Global ambient background video visible across all screens */}
+        <div
+          className="global-bg-shell pointer-events-none fixed inset-0 z-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/landing/hero-poster.jpg"
+            className="global-bg-video h-full w-full object-cover object-center opacity-70"
           >
-            <Navbar />
-          </Suspense>
-          <main className="workspace-main flex-1">
+            <source src="/landing/hero.mp4" type="video/mp4" />
+          </video>
+          {/* Subtle warm paper overlay with soft canvas gradient to preserve contrast & reading comfort */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f8f6f1]/55 via-[#f8f6f1]/68 to-[#f8f6f1]/82" />
+        </div>
+
+        <WorkspaceProvider>
+          <div className="relative z-10 flex min-h-screen flex-col">
             <Suspense
               fallback={
-                <div className="loading-state" role="status">
-                  Preparing your workspace…
-                </div>
+                <div className="h-[70px] border-b border-[rgba(28,25,23,0.09)]" />
               }
             >
-              {children}
+              <Navbar />
             </Suspense>
-          </main>
-          <Footer />
+            <main className="workspace-main flex-1">
+              <Suspense
+                fallback={
+                  <div className="loading-state" role="status">
+                    Preparing your workspace…
+                  </div>
+                }
+              >
+                {children}
+              </Suspense>
+            </main>
+            <Footer />
+          </div>
         </WorkspaceProvider>
       </body>
     </html>

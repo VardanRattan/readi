@@ -78,19 +78,6 @@ export default function WorkspaceHome() {
       )}
 
       <section className="home-hero" aria-labelledby="home-title">
-        {/* Ambient hero video confined cleanly with smooth canvas fade */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/landing/hero-poster.jpg"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-85"
-        >
-          <source src="/landing/hero.mp4" type="video/mp4" />
-        </video>
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#f8f6f1]/20 via-transparent via-50% to-[#f8f6f1]" />
-
         <div className="home-hero-copy">
           <h1 id="home-title" className="home-hero-title">
             Know if you&apos;re job-ready.

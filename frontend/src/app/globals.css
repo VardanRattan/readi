@@ -2800,7 +2800,9 @@ body:has(.home-screen) main.workspace-main {
 
 @media (prefers-reduced-motion: reduce) {
   .landing-bg-video,
-  .home-hero video {
+  .home-hero video,
+  .global-bg-video,
+  .global-bg-shell {
     display: none;
   }
 
@@ -2816,6 +2818,7 @@ body:has(.home-screen) main.workspace-main {
 
 @media print {
   body::before,
+  .global-bg-shell,
   header,
   button,
   a[href="/analyze"],
