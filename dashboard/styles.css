@@ -35,7 +35,22 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* --- Responsive hardening: never allow horizontal page overflow --- */
+*, *::before, *::after { min-width: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;            /* nothing escapes the viewport horizontally */
+  max-width: 100%;
+  scroll-padding-top: 72px;    /* sticky header offset for anchor jumps */
+}
+
+body { overflow-x: clip; max-width: 100%; }
+
+/* Media + long tokens can never force width */
+img, svg, video, canvas, iframe, embed, object { max-width: 100%; height: auto; }
+code, .mono, kbd, samp, .ascii { overflow-wrap: anywhere; word-break: break-word; }
 
 body {
   margin: 0;
@@ -96,9 +111,9 @@ strong { color: var(--ink-primary); }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: color-mix(in oklab, var(--bg-canvas) 92%, transparent);
+  background: var(--bg-canvas);
   border-bottom: 1px solid var(--line-hairline);
-  backdrop-filter: saturate(1.05);
+  /* no backdrop-filter: it re-composites on every scroll frame and janks mobile scrolling */
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.5rem; }
 .wordmark { display: flex; align-items: baseline; gap: 0.5rem; }
@@ -118,6 +133,8 @@ strong { color: var(--ink-primary); }
 /* ---------- Sections ---------- */
 .section { padding-block: 2.5rem; border-top: 1px solid var(--line-hairline); }
 .section-tint { background: var(--surface-well); }
+/* off-screen sections skip rendering → much faster mobile scrolling; no visual change */
+.section { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 .kicker {
   font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--accent-primary); margin-bottom: 0.4rem;
@@ -125,6 +142,8 @@ strong { color: var(--ink-primary); }
 .section-sub { color: var(--ink-secondary); max-width: 72ch; }
 
 .hero { padding-block: 3rem 2.5rem; }
+/* less dead space between hero and the next section */
+.hero + .section { padding-block-start: 1.5rem; }
 .hero-copy { max-width: 72ch; font-size: 1.0625rem; color: var(--ink-secondary); }
 .tagline { font-size: 1.25rem; font-weight: 600; color: var(--accent-primary); margin-bottom: 1rem; }
 
@@ -183,7 +202,9 @@ strong { color: var(--ink-primary); }
 
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line-hairline); border-radius: var(--radius-md); background: var(--surface-card); }
-.table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; min-width: 480px; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.table-wrap > .table { min-width: 480px; }            /* scroll inside wrapper, never the page */
+.table .badge { white-space: normal; }
 .table th, .table td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line-hairline); vertical-align: top; }
 .table thead th { background: var(--surface-well); font-weight: 600; color: var(--ink-secondary); white-space: nowrap; }
 .table tbody tr:last-child td { border-bottom: none; }
@@ -203,7 +224,7 @@ details.details summary h3 { display: inline; }
 details.details summary::before { content: "▸ "; color: var(--accent-primary); font-weight: 700; }
 details.details[open] summary::before { content: "▾ "; }
 details.details summary:hover h3 { color: var(--accent-primary); }
-.details-body { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line-hairline); }
+.details-body { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line-hairline); overflow-wrap: anywhere; }
 
 /* ---------- Architecture diagram ---------- */
 .ascii {
@@ -218,6 +239,65 @@ details.details summary:hover h3 { color: var(--accent-primary); }
 
 /* Keep everything inside viewport */
 img, svg, table, pre { max-width: 100%; }
+.ascii { max-width: 100%; }
+.table-wrap > .table.table-compact { min-width: 0; }
+
+/* ---------- Small screens: tighten spacing (NEVER shrink text) ---------- */
+@media (max-width: 640px) {
+  .section { padding-block: 1.75rem; }
+  .hero { padding-block: 2rem 1rem; }
+  .hero + .section { padding-block-start: 1.25rem; }
+  .card { padding: 1rem; }
+  .callout { padding: 0.85rem 1rem; }
+  .kicker { font-size: 0.72rem; }
+  .badge-row { gap: 0.4rem; }
+  .cta-row { gap: 0.6rem; }
+  .pipeline > li, .steps > li { margin-bottom: 0.85rem; }
+  /* dense content scrolls inside its own container; text stays readable */
+  .table th, .table td { padding: 0.5rem 0.55rem; }
+  .ascii { padding: 0.75rem; }
+  /* comfortable tap targets on mobile */
+  .btn { min-height: 44px; padding-block: 0.7rem; display: inline-flex; align-items: center; justify-content: center; }
+  details.details summary { padding-block: 0.35rem; display: block; min-height: 44px; }
+}
+
+/* ---------- Very small screens ---------- */
+@media (max-width: 360px) {
+  .container { padding-inline: 0.75rem; }
+  .site-nav { display: none; }
+}
+
+/* ---------- Touch / mobile ergonomics (additive; no change on desktop) ---------- */
+a, button, summary, label, input, .btn { -webkit-tap-highlight-color: rgba(47, 93, 80, 0.15); }
+a, button, summary, label { touch-action: manipulation; }
+
+/* inner horizontal scrollers don't hijack page scroll + smooth touch scroll */
+.table-wrap, .ascii { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+/* comfortable tap targets on touch devices (no layout shift on fine pointers) */
+@media (hover: none) and (pointer: coarse) {
+  .btn { padding-block: 0.7rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  details.details summary { padding-block: 0.35rem; display: block; }
+  .site-footer a, .skip-link { padding-block: 0.25rem; }
+  .site-nav a { min-height: 44px; }
+}
+
+/* no sticky hover states on touch */
+@media (hover: none) {
+  a:hover { color: var(--accent-primary); }
+  a:hover code { color: inherit; }
+  .site-nav a:hover { color: var(--ink-secondary); background: transparent; }
+  .btn-primary:hover { background: var(--accent-primary); }
+  .btn-secondary:hover { background: var(--surface-card); color: var(--ink-primary); }
+  details.details summary:hover h3 { color: var(--ink-primary); }
+}
+
+/* notched phones: respect safe areas (requires viewport-fit=cover) */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
 /* Reduced motion (no animations used; belt & braces per UI_SPEC) */
 @media (prefers-reduced-motion: reduce) {

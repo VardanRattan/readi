@@ -65,7 +65,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
             <button
               type="button"
               onClick={toggleAll}
-              className="px-2.5 py-1 text-[11px] font-semibold text-[#57534e] hover:text-[#1c1917] bg-[#f8f6f1] border border-[rgba(28,25,23,0.1)] rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden"
+              className="px-2.5 py-1 text-xs font-semibold text-[#57534e] hover:text-[#1c1917] bg-[#f8f6f1] border border-[rgba(28,25,23,0.1)] rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2f5d50] focus-visible:outline-hidden"
             >
               {expandedSkills.size > 0 ? "Collapse All" : "Expand All"}
             </button>
@@ -171,23 +171,20 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                         <span className="font-bold text-sm text-[#1c1917] group-hover:text-[#2f5d50] transition-colors">
                           {item.skill}
                         </span>
-                        <Badge
-                          variant="strong"
-                          className="text-[10px] uppercase"
-                        >
+                        <Badge variant="strong" className="text-xs uppercase">
                           Proven
                         </Badge>
-                        <span className="text-[11px] font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
                           {item.tier}
                         </span>
-                        <span className="text-[11px] font-mono text-[#78716c]">
+                        <span className="text-xs font-mono text-[#78716c]">
                           Match: {item.match_type}{" "}
                           {item.confidence < 1.0
                             ? `(${Math.round(item.confidence * 100)}%)`
                             : ""}
                         </span>
                         <div className="ml-auto flex items-center gap-2 text-xs text-[#78716c]">
-                          <span className="hidden sm:inline text-[11px]">
+                          <span className="hidden sm:inline text-xs">
                             {isExpanded ? "Collapse" : "Expand"}
                           </span>
                           <ChevronDown
@@ -213,7 +210,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                     <div className="mt-2 ml-8 p-3.5 bg-[#f8f6f1] border border-[rgba(28,25,23,0.08)] rounded-xl space-y-2 text-xs animate-in fade-in duration-150">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-[rgba(28,25,23,0.06)]">
                         <div>
-                          <span className="text-[#78716c] block text-[10px] uppercase font-mono">
+                          <span className="text-[#78716c] block text-xs uppercase font-mono">
                             Diagnostic Verdict
                           </span>
                           <strong className="text-[#2f5d50]">
@@ -221,7 +218,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                           </strong>
                         </div>
                         <div>
-                          <span className="text-[#78716c] block text-[10px] uppercase font-mono">
+                          <span className="text-[#78716c] block text-xs uppercase font-mono">
                             Semantic Match
                           </span>
                           <span className="font-mono text-[#57534e]">
@@ -231,7 +228,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[#78716c] block text-[10px] uppercase font-mono mb-0.5">
+                        <span className="text-[#78716c] block text-xs uppercase font-mono mb-0.5">
                           Classification Rationale
                         </span>
                         <p className="text-[#57534e] leading-relaxed">
@@ -246,7 +243,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                             e.stopPropagation();
                             setInspectItem(item);
                           }}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2f5d50] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#2f5d50] hover:underline"
                         >
                           <Eye className="w-3 h-3" /> Full Inspector Modal
                           &rarr;
@@ -283,20 +280,20 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                         <span className="font-bold text-sm text-[#1c1917] group-hover:text-[#b45309] transition-colors">
                           {item.skill}
                         </span>
-                        <Badge variant="weak" className="text-[10px] uppercase">
+                        <Badge variant="weak" className="text-xs uppercase">
                           Unverified
                         </Badge>
-                        <span className="text-[11px] font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
                           {item.tier}
                         </span>
-                        <span className="text-[11px] font-mono text-[#78716c]">
+                        <span className="text-xs font-mono text-[#78716c]">
                           Match: {item.match_type}{" "}
                           {item.confidence < 1.0
                             ? `(${Math.round(item.confidence * 100)}%)`
                             : ""}
                         </span>
                         <div className="ml-auto flex items-center gap-2 text-xs text-[#78716c]">
-                          <span className="hidden sm:inline text-[11px]">
+                          <span className="hidden sm:inline text-xs">
                             {isExpanded ? "Collapse" : "Expand"}
                           </span>
                           <ChevronDown
@@ -322,7 +319,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                     <div className="mt-2 ml-8 p-3.5 bg-[#fbf3e6]/60 border border-[#96601b]/20 rounded-xl space-y-2 text-xs animate-in fade-in duration-150">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-[rgba(28,25,23,0.06)]">
                         <div>
-                          <span className="text-[#78716c] block text-[10px] uppercase font-mono">
+                          <span className="text-[#78716c] block text-xs uppercase font-mono">
                             Diagnostic Verdict
                           </span>
                           <strong className="text-[#96601b]">
@@ -330,7 +327,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                           </strong>
                         </div>
                         <div>
-                          <span className="text-[#78716c] block text-[10px] uppercase font-mono">
+                          <span className="text-[#78716c] block text-xs uppercase font-mono">
                             Semantic Match
                           </span>
                           <span className="font-mono text-[#57534e]">
@@ -340,7 +337,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                         </div>
                       </div>
                       <div>
-                        <span className="text-[#78716c] block text-[10px] uppercase font-mono mb-0.5">
+                        <span className="text-[#78716c] block text-xs uppercase font-mono mb-0.5">
                           Proof Gap Notice
                         </span>
                         <p className="text-[#57534e] leading-relaxed">
@@ -357,7 +354,7 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                             e.stopPropagation();
                             setInspectItem(item);
                           }}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#96601b] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#96601b] hover:underline"
                         >
                           <Eye className="w-3 h-3" /> Full Inspector Modal
                           &rarr;
@@ -382,10 +379,10 @@ export function SkillDiagnosisTabs({ breakdown }: SkillDiagnosisTabsProps) {
                     <span className="font-bold text-sm text-[#1c1917]">
                       {item.skill}
                     </span>
-                    <Badge variant="missing" className="text-[10px] uppercase">
+                    <Badge variant="missing" className="text-xs uppercase">
                       Missing
                     </Badge>
-                    <span className="text-[11px] font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-semibold uppercase text-[#78716c] bg-[#f1ede4] px-1.5 py-0.5 rounded">
                       {item.tier}
                     </span>
                   </div>

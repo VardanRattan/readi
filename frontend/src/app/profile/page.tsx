@@ -519,13 +519,13 @@ export default function ProfilePage() {
             {activeProfile?.full_name || "New Candidate"}
           </span>
           {isPreset && (
-            <Badge variant="neutral" className="text-[10px] gap-1">
+            <Badge variant="neutral" className="text-xs gap-1">
               <Lock className="w-3 h-3 text-[#96601b]" />
               Demo Preset (Read-Only)
             </Badge>
           )}
           {isCreatingNew && (
-            <Badge variant="strong" className="text-[10px]">
+            <Badge variant="strong" className="text-xs">
               Drafting New
             </Badge>
           )}
@@ -671,11 +671,11 @@ export default function ProfilePage() {
                 <span className="text-xs font-semibold text-[#1c1917]">
                   Upload PDF or TXT Resume
                 </span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#f1ede4] text-[#78716c] border border-[rgba(28,25,23,0.1)]">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#f1ede4] text-[#78716c] border border-[rgba(28,25,23,0.1)]">
                   LEVEL 2
                 </span>
               </div>
-              <p className="text-[11px] text-[#78716c]">
+              <p className="text-xs text-[#78716c]">
                 Max 5 MB. Preserves multi-column layout order.
               </p>
               <Button
@@ -699,7 +699,7 @@ export default function ProfilePage() {
                   Or paste plain resume text:
                 </label>
                 <span
-                  className={`text-[11px] font-mono num-tabular ${
+                  className={`text-xs font-mono num-tabular ${
                     pasteText.length > 30000
                       ? "text-[#b91c1c] font-semibold"
                       : "text-[#78716c]"
@@ -787,7 +787,7 @@ export default function ProfilePage() {
                 }`}
               />
               {nameError && (
-                <p className="text-[11px] text-[#b91c1c] mt-1">{nameError}</p>
+                <p className="text-xs text-[#b91c1c] mt-1">{nameError}</p>
               )}
             </div>
             <div>
@@ -966,7 +966,7 @@ export default function ProfilePage() {
                 />
 
                 <div>
-                  <label className="text-[11px] font-semibold text-[#57534e] block mb-1">
+                  <label className="text-xs font-semibold text-[#57534e] block mb-1">
                     Technologies Applied in Project:
                   </label>
                   <SkillTagInput
@@ -1081,7 +1081,7 @@ export default function ProfilePage() {
                     </div>
 
                     {!isPreset && (
-                      <div className="flex items-center gap-1 text-[10px] text-[#78716c]">
+                      <div className="flex items-center gap-1 text-xs text-[#78716c]">
                         <span>Presets:</span>
                         {[3, 6, 12, 24].map((m) => (
                           <button
@@ -1138,7 +1138,7 @@ export default function ProfilePage() {
                     rows={2}
                     className="w-full text-xs p-2.5 bg-white border border-[rgba(28,25,23,0.12)] rounded-lg outline-none focus:border-[#2f5d50] resize-none leading-relaxed"
                   />
-                  <p className="text-[10px] text-[#78716c]">
+                  <p className="text-xs text-[#78716c]">
                     &bull; Each line is extracted as a distinct proof point
                     during role evaluation.
                   </p>

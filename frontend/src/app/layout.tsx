@@ -30,12 +30,12 @@ export default function RootLayout({
             muted
             playsInline
             poster="/landing/hero-poster.jpg"
-            className="global-bg-video h-full w-full object-cover object-center opacity-70"
+            className="global-bg-video h-full w-full object-cover object-center opacity-100"
           >
             <source src="/landing/hero.mp4" type="video/mp4" />
           </video>
-          {/* Subtle warm paper overlay with soft canvas gradient to preserve contrast & reading comfort */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f8f6f1]/55 via-[#f8f6f1]/68 to-[#f8f6f1]/82" />
+          {/* Subtle canvas tone wash keeping the background video completely crisp and unblurred */}
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#f8f6f1]/10 to-[#f8f6f1]/25 pointer-events-none" />
         </div>
 
         <WorkspaceProvider>

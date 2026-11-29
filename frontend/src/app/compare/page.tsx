@@ -205,7 +205,7 @@ export default function ComparePage() {
                         {a.jd_title}
                       </span>
                       {a.id === highestFitId && (
-                        <Badge variant="strong" className="text-[10px]">
+                        <Badge variant="strong" className="text-xs">
                           Top Fit
                         </Badge>
                       )}
@@ -230,7 +230,7 @@ export default function ComparePage() {
 
                 <div className="grid grid-cols-2 gap-3 p-2.5 bg-[#f8f6f1] rounded-xl text-xs">
                   <div>
-                    <span className="text-[10px] uppercase text-[#78716c] block">
+                    <span className="text-xs uppercase text-[#78716c] block">
                       Compatibility
                     </span>
                     <strong className="font-mono text-sm text-[#1c1917] num-tabular">
@@ -238,7 +238,7 @@ export default function ComparePage() {
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase text-[#78716c] block">
+                    <span className="text-xs uppercase text-[#78716c] block">
                       Readiness
                     </span>
                     <strong className="font-mono text-sm text-[#2f5d50] num-tabular">
@@ -248,7 +248,7 @@ export default function ComparePage() {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 pt-1 text-xs">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                  <div className="flex items-center gap-1.5 font-mono text-xs">
                     <span className="text-[#2f5d50]">
                       {a.strong_count} Proven
                     </span>
@@ -290,7 +290,7 @@ export default function ComparePage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#f8f6f1] border-b border-[rgba(28,25,23,0.08)] text-[#78716c] uppercase tracking-wider text-[11px] font-semibold">
+                  <tr className="bg-[#f8f6f1] border-b border-[rgba(28,25,23,0.08)] text-[#78716c] uppercase tracking-wider text-xs font-semibold">
                     <th
                       className="p-4 cursor-pointer hover:text-[#1c1917] select-none"
                       onClick={() => handleSort("title")}
@@ -376,7 +376,7 @@ export default function ComparePage() {
                             {a.jd_title}
                           </span>
                           {a.id === highestFitId && (
-                            <Badge variant="strong" className="text-[10px]">
+                            <Badge variant="strong" className="text-xs">
                               Top Fit
                             </Badge>
                           )}
@@ -386,10 +386,7 @@ export default function ComparePage() {
                         </div>
                       </td>
                       <td className="p-4">
-                        <Badge
-                          variant="neutral"
-                          className="capitalize text-[10px]"
-                        >
+                        <Badge variant="neutral" className="capitalize text-xs">
                           {a.jd_level}
                         </Badge>
                       </td>

@@ -211,7 +211,7 @@ export default function AnalyzePage() {
                     </h3>
                     <Badge
                       variant={activeProfile.is_preset ? "strong" : "neutral"}
-                      className="text-[10px]"
+                      className="text-xs"
                     >
                       {activeProfile.is_preset ? "Preset" : "Custom"}
                     </Badge>
@@ -234,7 +234,7 @@ export default function AnalyzePage() {
                 {/* Pillar Counts */}
                 <div className="grid grid-cols-2 gap-2 text-xs bg-[#f8f6f1] p-3 rounded-xl border border-[rgba(28,25,23,0.08)]">
                   <div>
-                    <span className="text-[11px] text-[#78716c] block">
+                    <span className="text-xs text-[#78716c] block">
                       Technical Skills
                     </span>
                     <strong className="text-[#1c1917] font-mono">
@@ -242,7 +242,7 @@ export default function AnalyzePage() {
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#78716c] block">
+                    <span className="text-xs text-[#78716c] block">
                       Projects
                     </span>
                     <strong className="text-[#1c1917] font-mono">
@@ -250,7 +250,7 @@ export default function AnalyzePage() {
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#78716c] block">
+                    <span className="text-xs text-[#78716c] block">
                       Experience
                     </span>
                     <strong className="text-[#1c1917] font-mono">
@@ -258,7 +258,7 @@ export default function AnalyzePage() {
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[11px] text-[#78716c] block">
+                    <span className="text-xs text-[#78716c] block">
                       Education
                     </span>
                     <strong className="text-[#1c1917] font-mono">
@@ -273,7 +273,7 @@ export default function AnalyzePage() {
                 <div>
                   <label
                     htmlFor="analyze-candidate-select"
-                    className="text-[11px] font-semibold text-[#78716c] uppercase tracking-wider block mb-1"
+                    className="text-xs font-semibold text-[#78716c] uppercase tracking-wider block mb-1"
                   >
                     Switch Candidate
                   </label>
@@ -373,7 +373,7 @@ export default function AnalyzePage() {
                           <div className="flex items-center justify-between mb-1">
                             <Badge
                               variant={isSelected ? "strong" : "neutral"}
-                              className="text-[10px]"
+                              className="text-xs"
                             >
                               {jd.level}
                             </Badge>
@@ -389,7 +389,7 @@ export default function AnalyzePage() {
                           </div>
                         </div>
 
-                        <div className="mt-3 pt-2 border-t border-[rgba(28,25,23,0.06)] text-[11px] text-[#78716c]">
+                        <div className="mt-3 pt-2 border-t border-[rgba(28,25,23,0.06)] text-xs text-[#78716c]">
                           <span>
                             {(jd.required_skills || []).length} req skills
                             &middot; {jd.min_experience_months} mo exp
@@ -495,7 +495,7 @@ export default function AnalyzePage() {
                     <div className="flex items-center gap-2">
                       {rawText.trim().length > 0 &&
                         rawText.trim().length < 50 && (
-                          <span className="text-[11px] text-[#96601b] font-medium bg-[#fbf3e6] px-2 py-0.5 rounded-full border border-[#96601b]/20">
+                          <span className="text-xs text-[#96601b] font-medium bg-[#fbf3e6] px-2 py-0.5 rounded-full border border-[#96601b]/20">
                             {50 - rawText.trim().length} more chars needed (min
                             50)
                           </span>
@@ -520,7 +520,7 @@ export default function AnalyzePage() {
                     rows={8}
                     className="w-full text-xs p-3 border border-[rgba(28,25,23,0.18)] rounded-xl outline-none focus:border-[#2f5d50] bg-white leading-relaxed resize-y"
                   />
-                  <p className="text-[11px] text-[#78716c] mt-1">
+                  <p className="text-xs text-[#78716c] mt-1">
                     Readi extracts required vs. preferred competencies,
                     experience tiers, and tools from this text. Minimum 50
                     characters required for semantic extraction.

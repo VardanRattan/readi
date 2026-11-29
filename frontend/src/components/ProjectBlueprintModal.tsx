@@ -290,20 +290,20 @@ export function ProjectBlueprintModal({
       <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
         {/* Objective Box */}
         <div className="bg-[#f8f6f1] border border-[rgba(28,25,23,0.08)] rounded-xl p-4">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#78716c] block mb-1">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#78716c] block mb-1">
             Recruiter &amp; Tech Lead Objective
           </span>
           <p className="text-xs text-[#1c1917] leading-relaxed font-medium">
             {blueprint.objective}
           </p>
           <div className="mt-3 flex flex-wrap gap-1.5 items-center">
-            <span className="text-[11px] text-[#78716c] mr-1">
+            <span className="text-xs text-[#78716c] mr-1">
               Recommended Stack:
             </span>
             {blueprint.recommendedStack.map((tech, i) => (
               <span
                 key={i}
-                className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md bg-white border border-[rgba(28,25,23,0.1)] text-[#1c1917]"
+                className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-white border border-[rgba(28,25,23,0.1)] text-[#1c1917]"
               >
                 {tech}
               </span>
@@ -324,7 +324,7 @@ export function ProjectBlueprintModal({
                 key={idx}
                 className="p-3 bg-white border border-[rgba(28,25,23,0.08)] rounded-xl flex items-start gap-3 hover:border-[#2f5d50]/30 transition-colors"
               >
-                <span className="w-5 h-5 rounded-full bg-[#f1ede4] text-[#1c1917] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-[#f1ede4] text-[#1c1917] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
                 <div>
@@ -349,7 +349,7 @@ export function ProjectBlueprintModal({
           <div className="p-3.5 bg-[#e0e7ff]/30 border border-[#4338ca]/20 rounded-xl text-xs text-[#1e1b4b] leading-relaxed font-sans">
             &ldquo;{blueprint.resumeBullet}&rdquo;
           </div>
-          <p className="text-[11px] text-[#78716c]">
+          <p className="text-xs text-[#78716c]">
             Tip: Add this bullet to your project section on your resume once
             verified.
           </p>

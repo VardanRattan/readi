@@ -184,7 +184,7 @@ export function SkillTagInput({
               >
                 <span className="font-medium">{s.name}</span>
                 {s.aliases.length > 0 && (
-                  <span className="text-[11px] text-[#78716c] truncate ml-2">
+                  <span className="text-xs text-[#78716c] truncate ml-2">
                     {s.aliases.slice(0, 2).join(", ")}
                   </span>
                 )}

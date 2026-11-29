@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.625rem;
+}
+
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/jetbrains-mono";
@@ -55,7 +64,7 @@ body {
   background: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -319,8 +328,8 @@ button:not(:disabled):active {
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.35);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   box-shadow:
     0 24px 60px -25px rgba(38, 63, 49, 0.12),
     0 0 0 1px rgba(255, 255, 255, 0.7);
@@ -396,8 +405,8 @@ button:not(:disabled):active {
   align-items: center;
   color: var(--ink-primary);
   background: rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
@@ -444,8 +453,8 @@ button:not(:disabled):active {
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   box-shadow: var(--shadow-card);
 }
 
@@ -506,7 +515,7 @@ button:not(:disabled):active {
   padding: 0 13px;
   border-radius: 10px;
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   transition:
     color 160ms ease,
@@ -587,14 +596,14 @@ button:not(:disabled):active {
 
 .mobile-nav-profile small {
   color: var(--ink-muted);
-  font: 600 8px/1 var(--font-mono);
+  font: 600 11px/1 var(--font-mono);
   letter-spacing: 0.1em;
 }
 
 .persona-trigger-name {
   overflow: hidden;
   color: var(--ink-primary);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -635,7 +644,7 @@ button:not(:disabled):active {
 .persona-menu-label {
   margin: 8px 10px 5px;
   color: var(--ink-muted);
-  font: 600 8px var(--font-mono);
+  font: 600 11px var(--font-mono);
   letter-spacing: 0.13em;
 }
 
@@ -680,7 +689,7 @@ button:not(:disabled):active {
 
 .persona-menu-copy strong {
   overflow: hidden;
-  font-size: 11px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -688,7 +697,7 @@ button:not(:disabled):active {
 .persona-menu-copy small {
   overflow: hidden;
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -705,7 +714,7 @@ button:not(:disabled):active {
   padding: 12px 10px 8px;
   border-top: 1px solid var(--line-hairline);
   color: var(--accent-primary);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -718,7 +727,7 @@ button:not(:disabled):active {
   border-radius: 11px;
   background: var(--accent-primary);
   color: #fffefa;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -760,7 +769,7 @@ button:not(:disabled):active {
   align-items: center;
   gap: 7px;
   color: #b7c8b7;
-  font: 600 8px var(--font-mono);
+  font: 600 11px var(--font-mono);
   letter-spacing: 0.12em;
 }
 
@@ -773,7 +782,7 @@ button:not(:disabled):active {
 .proof-step {
   padding-top: 2px;
   color: rgba(240, 239, 225, 0.45);
-  font: 500 9px var(--font-mono);
+  font: 500 12px var(--font-mono);
 }
 
 .proof-tabs {
@@ -797,7 +806,7 @@ button:not(:disabled):active {
   border-radius: 9px;
   background: transparent;
   color: rgba(255, 254, 250, 0.64);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -849,7 +858,7 @@ button:not(:disabled):active {
   gap: 5px;
   padding: 6px 8px;
   border-radius: 999px;
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
@@ -877,7 +886,7 @@ button:not(:disabled):active {
 }
 
 .proof-quote p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -886,7 +895,7 @@ button:not(:disabled):active {
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(235, 239, 226, 0.55);
-  font: 500 8px var(--font-mono);
+  font: 500 11px var(--font-mono);
   letter-spacing: 0.05em;
 }
 
@@ -901,7 +910,7 @@ button:not(:disabled):active {
   gap: 10px;
   margin-top: 19px;
   color: #b9c9b9;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .proof-preview-note svg {
@@ -915,7 +924,7 @@ button:not(:disabled):active {
   flex: 0 0 auto;
   padding-bottom: 3px;
   color: var(--accent-primary);
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -937,8 +946,8 @@ button:not(:disabled):active {
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   box-shadow:
     0 16px 40px -20px rgba(38, 63, 49, 0.08),
     0 0 0 1px rgba(0, 0, 0, 0.04);
@@ -982,7 +991,7 @@ button:not(:disabled):active {
   border-radius: 999px;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1031,7 +1040,7 @@ button:not(:disabled):active {
 .persona-card-heading p {
   margin-top: 5px;
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .persona-card-arrow {
@@ -1043,7 +1052,7 @@ button:not(:disabled):active {
   min-height: 52px;
   margin-top: 19px;
   color: var(--ink-secondary);
-  font-size: 11px;
+  font-size: 13.5px;
   line-height: 1.7;
 }
 
@@ -1078,7 +1087,7 @@ button:not(:disabled):active {
   align-items: center;
   gap: 5px;
   color: var(--ink-muted);
-  font: 500 7px var(--font-mono);
+  font: 500 11px var(--font-mono);
   letter-spacing: 0.07em;
 }
 
@@ -1093,7 +1102,7 @@ button:not(:disabled):active {
 
 .persona-metrics small {
   color: var(--ink-muted);
-  font: 500 9px var(--font-sans);
+  font: 500 12px var(--font-sans);
 }
 
 .persona-card-footer {
@@ -1114,13 +1123,13 @@ button:not(:disabled):active {
   border-radius: 11px;
   background: var(--accent-primary);
   color: white;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .persona-edit-link {
   color: var(--ink-secondary);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1175,12 +1184,12 @@ button:not(:disabled):active {
 
 .recent-identity strong {
   color: var(--ink-primary);
-  font-size: 11px;
+  font-size: 13.5px;
 }
 
 .recent-identity span:not(.recent-initial) {
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .recent-scores {
@@ -1190,13 +1199,13 @@ button:not(:disabled):active {
 
 .recent-scores span {
   color: var(--ink-muted);
-  font: 500 7px var(--font-mono);
+  font: 500 11px var(--font-mono);
   letter-spacing: 0.06em;
 }
 
 .recent-scores strong {
   color: var(--ink-primary);
-  font: 600 12px var(--font-mono);
+  font: 600 14px var(--font-mono);
 }
 
 .recent-open {
@@ -1221,7 +1230,7 @@ button:not(:disabled):active {
   border-radius: 18px;
   color: var(--ink-secondary);
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .step-indicator {
@@ -1230,7 +1239,7 @@ button:not(:disabled):active {
   gap: 9px;
   flex: 0 0 auto;
   color: var(--ink-muted);
-  font: 500 8px var(--font-mono);
+  font: 500 11.5px var(--font-mono);
   letter-spacing: 0.08em;
 }
 
@@ -1241,7 +1250,7 @@ button:not(:disabled):active {
   place-items: center;
   border: 1px solid var(--line-hairline);
   border-radius: 50%;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .step-indicator span.current {
@@ -1289,7 +1298,7 @@ button:not(:disabled):active {
 .profile-screen .sticky {
   background: rgba(9, 9, 9, 0.92);
   border-color: var(--line-hairline);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(5px);
 }
 
 .compare-header {
@@ -1303,7 +1312,7 @@ button:not(:disabled):active {
   flex-direction: column;
   gap: 7px;
   color: var(--ink-muted);
-  font: 600 8px var(--font-mono);
+  font: 600 11.5px var(--font-mono);
   letter-spacing: 0.1em;
 }
 
@@ -1311,7 +1320,7 @@ button:not(:disabled):active {
   min-width: 200px;
   padding: 10px 12px;
   color: var(--ink-primary);
-  font: 600 11px var(--font-sans);
+  font: 600 13.5px var(--font-sans);
   letter-spacing: normal;
 }
 
@@ -1322,13 +1331,13 @@ button:not(:disabled):active {
 
 .compare-screen table th {
   color: var(--ink-muted);
-  font: 600 8px var(--font-mono);
+  font: 600 11.5px var(--font-mono);
   letter-spacing: 0.08em;
 }
 
 .compare-screen table td {
   color: var(--ink-secondary);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .compare-screen table tbody tr:hover {
@@ -1692,8 +1701,8 @@ button:not(:disabled):active {
   border-color: var(--line-hairline);
   background: rgba(255, 255, 255, 0.96);
   box-shadow: var(--shadow-float);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .persona-menu-item:hover,
@@ -1856,8 +1865,8 @@ button:not(:disabled):active {
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   box-shadow:
     0 25px 80px -12px rgba(38, 63, 49, 0.12),
     0 0 0 1px rgba(0, 0, 0, 0.05);
@@ -2089,8 +2098,8 @@ button:not(:disabled):active {
   border: 1px solid rgba(75, 128, 104, 0.25);
   border-radius: 9px;
   background: rgba(238, 246, 241, 0.92);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   animation: hero-card-in 700ms 170ms both;
 }
 
@@ -2142,8 +2151,8 @@ button:not(:disabled):active {
   border: 1px solid rgba(196, 132, 43, 0.28);
   border-radius: 8px;
   background: rgba(254, 248, 238, 0.92);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   color: var(--ink-secondary);
   animation: hero-card-in 700ms 380ms both;
 }
@@ -2460,8 +2469,8 @@ body:has(.home-screen) main.workspace-main {
   box-shadow:
     0 16px 44px -28px rgba(39, 67, 50, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   animation: heroPlateFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -2554,7 +2563,7 @@ body:has(.home-screen) main.workspace-main {
   align-items: center;
   gap: 12px;
   color: #52635a;
-  font: 600 8px var(--font-mono);
+  font: 600 11px var(--font-mono);
   letter-spacing: 0.14em;
 }
 
@@ -2688,7 +2697,7 @@ body:has(.home-screen) main.workspace-main {
 
 .proof-preview-eyebrow {
   color: #2f5d50;
-  font: 700 9px var(--font-mono);
+  font: 700 11.5px var(--font-mono);
   letter-spacing: 0.12em;
 }
 
@@ -2798,6 +2807,16 @@ body:has(.home-screen) main.workspace-main {
   }
 }
 
+.global-bg-shell {
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.global-bg-video {
+  filter: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .landing-bg-video,
   .home-hero video,
@@ -2847,8 +2866,8 @@ body:not(:has(.home-screen)) .site-header {
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.82);
   box-shadow: 0 14px 40px -28px rgba(34, 65, 48, 0.34);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 body:not(:has(.home-screen)) .site-header-inner {
@@ -2876,8 +2895,8 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   box-shadow:
     0 22px 60px -42px rgba(34, 65, 48, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .ui-card-well {
@@ -2934,8 +2953,8 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.66);
   box-shadow: 0 12px 32px -28px rgba(34, 65, 48, 0.32);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .profile-section-nav {
@@ -2981,8 +3000,8 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.76);
   box-shadow: 0 20px 48px -38px rgba(34, 65, 48, 0.28);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .profile-screen .profile-form-section + .profile-form-section {
@@ -3014,8 +3033,8 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.88);
   box-shadow: 0 18px 50px -28px rgba(28, 54, 41, 0.32);
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .profile-screen .sticky > div {
@@ -3098,7 +3117,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 .decision-kicker,
 .score-section-label {
   color: #738078;
-  font: 700 9px var(--font-mono);
+  font: 700 11.5px var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3116,7 +3135,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   gap: 7px;
   margin-top: 10px;
   color: #58665c;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -3133,8 +3152,8 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   border-radius: 26px;
   background: rgba(255, 255, 255, 0.8);
   box-shadow: 0 22px 60px -42px rgba(34, 65, 48, 0.3);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .score-display {
@@ -3166,7 +3185,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   align-items: center;
   gap: 12px;
   color: #566a5d;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -3212,14 +3231,14 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 
 .score-metric-label {
   color: #2f4035;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .score-metric-top p {
   margin-top: 5px;
   color: #78837b;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -3239,7 +3258,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 
 .score-metric-value span {
   color: #7d8b80;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -3271,7 +3290,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   display: inline-flex;
   margin-top: 8px;
   color: #2f6d4a;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -3283,7 +3302,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   padding-top: 18px;
   border-top: 1px solid rgba(44, 66, 51, 0.11);
   color: #667269;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -3291,7 +3310,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   display: block;
   margin-bottom: 5px;
   color: #2f4035;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -3310,7 +3329,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 
 .pillar-chart > div:first-child p {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .pillar-chart > div:last-child {
@@ -3322,7 +3341,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 }
 
 .pillar-chart > div:last-child > div > div:first-child {
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .pillar-chart > div:last-child > div > div:last-child {
@@ -3350,7 +3369,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 .roadmap-header p {
   max-width: 600px;
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -3405,7 +3424,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   border-color: rgba(44, 66, 51, 0.09);
   background: rgba(243, 246, 241, 0.56);
   color: #69756c;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .compare-header {
@@ -3419,13 +3438,13 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 .compare-screen table th {
   padding: 17px 18px;
   background: rgba(243, 246, 241, 0.7);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .compare-screen table td {
   padding: 18px;
   border-top: 1px solid rgba(44, 66, 51, 0.08);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .compare-screen table tbody tr:hover {
@@ -3455,7 +3474,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   display: inline-block;
   margin-bottom: 24px;
   color: #73917d;
-  font: 600 11px var(--font-mono);
+  font: 600 13px var(--font-mono);
 }
 
 .home-process-steps h3 {
@@ -3468,7 +3487,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
   max-width: 300px;
   margin-top: 10px;
   color: #68756c;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -3483,7 +3502,7 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 .persona-summary {
   min-height: 0;
   margin-top: 22px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.75;
 }
 

@@ -92,7 +92,7 @@ export function RoadmapPanel({
               <div className="font-semibold text-[#1c1917]">
                 Refining Roadmap with Local AI Coach...
               </div>
-              <div className="text-[11px] text-[#57534e]">
+              <div className="text-xs text-[#57534e]">
                 Querying Ollama (qwen2.5:3b) on GPU/CPU (~4s). Generating
                 concrete project blueprints, implementation guides, and
                 technical interview advice.
@@ -133,7 +133,7 @@ export function RoadmapPanel({
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-md border ${priorityColor}`}
+                        className={`font-mono text-xs font-bold px-2 py-0.5 rounded-md border ${priorityColor}`}
                       >
                         P{step.priority_tier}
                       </span>
@@ -194,7 +194,7 @@ export function RoadmapPanel({
                   </div>
 
                   {/* Prerequisites & Resources */}
-                  <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-[#78716c]">
+                  <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-[#78716c]">
                     {step.prerequisites && step.prerequisites.length > 0 && (
                       <span>
                         Prerequisites:{" "}

@@ -75,7 +75,7 @@ export function EvidenceDialog({ item, onClose }: EvidenceDialogProps) {
           </div>
 
           <div className="text-right">
-            <span className="text-[11px] text-[#78716c] block">Confidence</span>
+            <span className="text-xs text-[#78716c] block">Confidence</span>
             <span className="font-mono text-lg font-bold text-[#2f5d50] num-tabular">
               {Math.round(item.confidence * 100)}%
             </span>

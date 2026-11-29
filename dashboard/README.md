@@ -2,10 +2,10 @@
 
 A **separate, lightweight, publicly deployable static dashboard** for hackathon teammates
 (2× presentation/PPT + 1× QA/demo). It is **not** the main product and does not modify
-the main application's codebase.
+the main application's codebase (`backend/` + `frontend/`).
 
-- **Source of truth:** `../PROJECT.md` + `../UI_SPEC.md`
-- **Status snapshot:** Full-stack MVP and Winning Layer **implemented & verified (22/22 pytest passing)**; main app active on **http://localhost:3000** (backend on **http://localhost:8002**); this static dashboard is ready for local opening or free static hosting (Vercel/Cloudflare Pages).
+- **Source of truth:** `../PROJECT.md` + `../UI_SPEC.md` (still say "planning phase"; **not rewritten**). Current implementation truth = actual code + verified checks in `index.html`.
+- **Status snapshot (2026-11-28):** main app **implemented**; backend **27/27 pytest passed**; frontend **build + TypeScript passed**; frontend **lint has 1 error**; live API smoke verified; **main app NOT deployed**; **this dashboard NOT deployed** (no public URL claimed); **no secrets**.
 - **Tech:** single `index.html` + `styles.css`. **Zero dependencies, no build step, no backend, no auth, no external services, no secrets.**
 
 ---
@@ -14,12 +14,12 @@ the main application's codebase.
 
 ```
 dashboard/
-├── index.html      # entire one-page dashboard (semantic, accessible, responsive)
+├── index.html      # one-page dashboard: status, features, stack, architecture, QA, presentation, pending
 ├── styles.css      # Warm Paper Studio tokens (per UI_SPEC.md §4–§6); no framework
-└── README.md       # this file: local run + deployment + pending info
+└── README.md       # this file: local run + deployment + pending
 ```
 
-Nothing else. No `package.json`, no lockfiles, no fonts/CDNs, no images, no JS.
+No `package.json`, no lockfiles, no fonts/CDNs, no images, no JS. Separate from `backend/` + `frontend/`.
 
 ---
 
@@ -27,92 +27,61 @@ Nothing else. No `package.json`, no lockfiles, no fonts/CDNs, no images, no JS.
 
 Simplest — **open `dashboard/index.html` directly in any browser.** No build, no install.
 
-Or serve the folder over HTTP (works from the repo root `/home/vr/dev/readi`):
+Or serve the folder over HTTP (from repo root `/home/vr/dev/readi`):
 
 ```bash
-# Python 3 (any platform)
-python3 -m http.server 4173 --directory dashboard
-# → open http://localhost:4173
+python3 -m http.server 4173 --directory dashboard      # → http://localhost:4173
+# any static server works; nothing to configure
 ```
 
-```bash
-# if the main app's toolchain is present (Bun), any static server works too, e.g.:
-bunx serve dashboard            # or: npx serve dashboard   (not required)
-```
-
-No environment variables, no `.env`, no API keys — there is nothing to configure.
+No environment variables, no `.env`, no API keys.
 
 ---
 
 ## Deployment instructions (free static hosting: Vercel or Cloudflare Pages)
 
-This is a pure static site; **no build command, no output framework, no secrets**.
+Pure static site; **no build command, no output framework, no secrets**. (This dashboard is static; it is
+independent of the main app, which itself needs a local FastAPI backend + optional Ollama and is not
+deployed here.)
 
 ### Vercel
-
-Dashboard:
-
-1. vercel.com → **Add New… → Project** → import the repository.
-2. **Root Directory:** `dashboard`.
-3. **Framework Preset:** `Other`. **Build Command:** _(empty / none)_. **Output Directory:** `.` (or `dashboard` if root is repo root).
-4. Deploy → Vercel issues a public `https://*.vercel.app` URL.
-
-CLI (requires your own Vercel login; not run here):
-
-```bash
-npm i -g vercel        # or use `npx vercel`; main app uses Bun, this site needs nothing
-vercel deploy ./dashboard --prod
-```
+1. vercel.com → **Add New… → Project** → import repo. **Root Directory:** `dashboard`. **Framework:** `Other`. **Build Command:** none. **Output Directory:** `.`.
+2. Or CLI (your own login; not run here): `vercel deploy ./dashboard --prod`.
 
 ### Cloudflare Pages
+1. **Workers & Pages → Create → Pages**; upload `dashboard/` or connect repo. **Build command:** none. **Output directory:** `dashboard` (or `.`).
+2. Or CLI (your own login; not run here): `npx wrangler pages deploy dashboard`.
 
-Dashboard:
-
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Upload assets**, upload the `dashboard/` folder contents; or connect the git repo.
-2. **Build command:** _(empty)_. **Build output directory:** `dashboard` (or `.` if uploading contents directly).
-3. Deploy → Cloudflare issues a public `https://*.pages.dev` URL.
-
-CLI (requires your own Cloudflare login; not run here):
-
-```bash
-npx wrangler pages deploy dashboard
-```
-
-### Notes
-
-- **No environment variables, API keys, credentials, or private logs are used or exposed.**
-- Safe on any static host; works offline once loaded.
-- Independent of the main app; no backend required.
+No env vars/keys/credentials/private logs are used or exposed. Works offline once loaded. Independent; no backend.
 
 ---
 
 ## Public URL
 
-**Not yet deployed.** No public URL has been created and **nothing about deployment
-success is claimed.** Once actually deployed, record the real URL here and on the
-page (“Links pending” section). _(Final public URL: pending.)_
-
-Main app **demo link:** **Active at http://localhost:3000** (with FastAPI backend on `http://localhost:8002`).
-Per `PROJECT.md` §23, the app is optimized for local live-demo execution with zero cloud dependency.
-FastEmbed ONNX embeddings are cached locally and Ollama GPU coaching runs on `qwen2.5:3b`.
-Verified local run commands for the main app are included on the page.
+**Not yet deployed.** Nothing about deployment success is claimed; **no public URL** has been verified. Once
+actually deployed, record the real `https://…` here and in `index.html` (“Links pending”). Main-app **demo
+link: pending** (local-only design; not deployed).
 
 ---
 
 ## What still needs to be filled in
 
-- Final **public URL of this dashboard** (after real deployment on Vercel or Cloudflare Pages).
-- **Repository URL** (when pushing to GitHub/GitLab).
-- **PPT / presentation links** (owned by the two presentation teammates).
-- **Teammate names / roles / contacts.**
-- _(Completed & verified in codebase:)_ 22/22 pytest unit/integration tests passing; UNRESOLVED-01 resolved (`qwen2.5:3b` active on Ollama GPU); UNRESOLVED-02 resolved (3 contrast personas & 4 JDs seeded); UNRESOLVED-03 resolved (pure SVG gauges with 0 hydration issues).
+- Final **public URL of this dashboard** after real deployment. Main app **public demo URL** when it exists/verified.
+- **Push repo** + verify public remote `git@github.com:VardanRattan/readi.git`; currently `origin` set, `main`, **no commits/pushed in this session**; remote not verified.
+- **PPT / presentation links**; **teammate names/roles/contacts**.
+- **Fix frontend lint error** `react-hooks/set-state-in-effect` at `frontend/src/app/analyze/page.tsx:50` (not modified by me).
+- **Browser E2E + mobile (375/768/1440) + print + WCAG + performance** QA; **measured** latency/score samples.
+- **UNRESOLVED-01** Ollama pull + latency (observed `ollama_ready=true`, `qwen2.5:3b`, **coach→fallback** in smoke; not “enhanced”).
+- **UNRESOLVED-02** confirm names + **4 vs 6 JDs** with PPT/QA (code: 3 personas + **4** JDs; docs say 6).
+- **UNRESOLVED-03** charting (code: **no recharts**, meter bars; UI_SPEC commits SVG arcs; no charting lib).
+- **Update source docs** to mark IMPLEMENTED + record code-vs-doc deltas (not done; not my task; **source docs not modified**).
 
 ---
 
-## Honesty / accuracy notes
+## Honesty / accuracy
 
-Everything on the page is traced to `PROJECT.md`, `UI_SPEC.md`, or `submission.txt`.
-Source statuses (`APPROVED` / `PROPOSED` / `UNRESOLVED` / `IMPLEMENTED`) are preserved;
-nothing is upgraded. No invented features, technical decisions, performance numbers,
-demo links, deployments, or secrets. This dashboard is a separate lightweight project
-and intentionally uses fewer dependencies than the main app’s documented stack.
+Everything traces to `PROJECT.md`, `UI_SPEC.md`, `submission.txt`, actual `backend/` + `frontend/` code, my
+own verification (backend `uv run pytest` = **27 passed**; `bun --bun next build` OK; `bun run lint` = **1 error**;
+live smoke on throwaway DB). Source statuses (`APPROVED`/`PROPOSED`/`UNRESOLVED`/`IMPLEMENTED`) preserved;
+nothing upgraded; **no invented features, status, numbers, deployments, or secrets**; `.env.local` values not
+shown. Main app untouched; this is a separate lightweight project with **fewer** dependencies.
