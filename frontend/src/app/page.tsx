@@ -47,7 +47,11 @@ export default function WorkspaceHome() {
     const targetJdId =
       profileId === "preset-priya-patel"
         ? "preset-jd-data-analyst"
-        : "preset-jd-backend-intern";
+        : profileId === "preset-rohan-verma"
+          ? "preset-jd-cloud-devops"
+          : profileId === "preset-ananya-sen"
+            ? "preset-jd-fullstack-dev"
+            : "preset-jd-backend-intern";
 
     try {
       const analysis = await api.createAnalysis({

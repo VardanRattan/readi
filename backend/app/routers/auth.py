@@ -46,9 +46,20 @@ def normalize_email(value: str) -> str:
     return email
 
 
+def is_origin_allowed(origin: str) -> bool:
+    clean = origin.rstrip("/")
+    if clean in settings.CORS_ALLOWED_ORIGINS:
+        return True
+    if clean.endswith(".trycloudflare.com"):
+        return True
+    if "localhost" in clean or "127.0.0.1" in clean:
+        return True
+    return False
+
+
 def ensure_allowed_origin(request: Request) -> None:
     origin = request.headers.get("origin")
-    if origin and origin.rstrip("/") not in settings.CORS_ALLOWED_ORIGINS:
+    if origin and not is_origin_allowed(origin):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN, detail="Origin is not allowed."
         )
@@ -69,7 +80,9 @@ def send_otp_email(email: str, code: str) -> None:
     if not settings.SMTP_HOST or not settings.SMTP_FROM:
         raise RuntimeError("SMTP_HOST and SMTP_FROM must be configured.")
     if bool(settings.SMTP_USERNAME) != bool(settings.SMTP_PASSWORD):
-        raise RuntimeError("Configure both SMTP_USERNAME and SMTP_PASSWORD, or neither.")
+        raise RuntimeError(
+            "Configure both SMTP_USERNAME and SMTP_PASSWORD, or neither."
+        )
 
     message = EmailMessage()
     message["Subject"] = "Your Readi sign-in code"
@@ -116,9 +129,7 @@ def find_session_user(request: Request, session: Session) -> AuthUser | None:
     return user
 
 
-def require_auth(
-    request: Request, session: Session = Depends(get_session)
-) -> AuthUser:
+def require_auth(request: Request, session: Session = Depends(get_session)) -> AuthUser:
     ensure_allowed_origin(request)
     user = find_session_user(request, session)
     if not user:
@@ -312,3 +323,130 @@ def logout(
         samesite="lax",
     )
     return AuthStatus(authenticated=False)
+
+
+class DemoUserOut(BaseModel):
+    id: str
+    name: str
+    email: str
+    role: str
+    headline: str
+    description: str
+    is_evaluator: bool = False
+    profile_id: str | None = None
+
+
+DEMO_USERS: list[dict] = [
+    {
+        "id": "evaluator",
+        "name": "Lead Evaluator",
+        "email": "evaluator@readi.dev",
+        "role": "Evaluator / Judge",
+        "headline": "Full Workspace Evaluation Access",
+        "description": "Full access to evaluate all candidate profiles, run multi-JD analyses, and test custom uploads.",
+        "is_evaluator": True,
+        "profile_id": None,
+    },
+    {
+        "id": "aarav",
+        "name": "Aarav Sharma",
+        "email": "aarav.sharma@example.edu",
+        "role": "CS Student (Weak Proof)",
+        "headline": "Final-Year Computer Science Student",
+        "description": "Compelling buzzword skills list with only 1 toy project — demonstrates Readi evidence skepticism.",
+        "is_evaluator": False,
+        "profile_id": "preset-aarav-sharma",
+    },
+    {
+        "id": "meera",
+        "name": "Meera Nair",
+        "email": "meera.nair@example.com",
+        "role": "Proven Full-Stack Builder",
+        "headline": "Full-Stack Developer & Open Source Contributor",
+        "description": "3 verified repositories, internship, and test harness — earns verified high readiness score.",
+        "is_evaluator": False,
+        "profile_id": "preset-meera-nair",
+    },
+    {
+        "id": "priya",
+        "name": "Priya Patel",
+        "email": "priya.patel@example.edu",
+        "role": "AI & Data Science Specialist",
+        "headline": "Data Science & Machine Learning Student",
+        "description": "Strong predictive modeling and vision projects — tests specialized domain taxonomy matching.",
+        "is_evaluator": False,
+        "profile_id": "preset-priya-patel",
+    },
+    {
+        "id": "rohan",
+        "name": "Rohan Verma",
+        "email": "rohan.verma@example.com",
+        "role": "Junior DevOps & Cloud Engineer",
+        "headline": "Junior DevOps & Cloud Infrastructure Builder",
+        "description": "Docker, Kubernetes, and CI/CD pipelines — non-traditional transition into infrastructure.",
+        "is_evaluator": False,
+        "profile_id": "preset-rohan-verma",
+    },
+    {
+        "id": "ananya",
+        "name": "Ananya Sen",
+        "email": "ananya.sen@example.com",
+        "role": "Frontend & UI Product Engineer",
+        "headline": "Frontend & UI Product Engineer | Design Systems",
+        "description": "Accessible component design system, Next.js, and TypeScript — generates focused backend roadmap.",
+        "is_evaluator": False,
+        "profile_id": "preset-ananya-sen",
+    },
+]
+
+
+@router.get("/demo-users", response_model=list[DemoUserOut])
+def list_demo_users():
+    return DEMO_USERS
+
+
+@router.post("/demo-login", response_model=AuthStatus)
+def demo_login(
+    data: EmailIn,
+    request: Request,
+    response: Response,
+    session: Session = Depends(get_session),
+):
+    ensure_allowed_origin(request)
+    email = normalize_email(data.email)
+    now = int(time.time())
+
+    # Verify email is an authorized demo email or allowed user
+    if (
+        email not in settings.AUTH_ALLOWED_EMAILS
+        and email not in settings.DEFAULT_DEMO_EMAILS
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This email is not authorized for demo auto-sign.",
+        )
+
+    user = session.get(AuthUser, email)
+    if not user:
+        user = AuthUser(email=email, created_at=now)
+        session.add(user)
+
+    raw_token = secrets.token_urlsafe(32)
+    auth_session = AuthSession(
+        user_email=email,
+        token_hash=hashlib.sha256(raw_token.encode()).hexdigest(),
+        expires_at=now + settings.AUTH_SESSION_TTL_SECONDS,
+    )
+    session.add(auth_session)
+    session.commit()
+
+    response.set_cookie(
+        key=SESSION_COOKIE,
+        value=raw_token,
+        max_age=settings.AUTH_SESSION_TTL_SECONDS,
+        httponly=True,
+        secure=settings.AUTH_COOKIE_SECURE,
+        samesite="lax",
+        path="/",
+    )
+    return AuthStatus(authenticated=True, email=email)

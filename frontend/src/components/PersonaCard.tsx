@@ -36,10 +36,12 @@ export function PersonaCard({
   const isAarav = profile.id === "preset-aarav-sharma";
   const isMeera = profile.id === "preset-meera-nair";
   const isPriya = profile.id === "preset-priya-patel";
+  const isRohan = profile.id === "preset-rohan-verma";
+  const isAnanya = profile.id === "preset-ananya-sen";
 
   return (
     <article
-      className={`persona-card${isActive ? " is-active" : ""}${isAarav ? " is-keyword" : ""}${isMeera || isPriya ? " is-builder" : ""}`}
+      className={`persona-card${isActive ? " is-active" : ""}${isAarav ? " is-keyword" : ""}${isMeera || isPriya || isRohan || isAnanya ? " is-builder" : ""}`}
     >
       <div className="persona-card-topline">
         <Badge variant={profile.is_preset ? "neutral" : "strong"}>
@@ -67,7 +69,7 @@ export function PersonaCard({
           {profile.full_name.slice(0, 1)}
         </span>
         <div className="flex-1 min-w-0">
-        <div className="mb-1">
+          <div className="mb-1">
             <h3 className="truncate">{profile.full_name}</h3>
           </div>
           <p>{profile.headline || "Early-career candidate"}</p>
@@ -89,6 +91,17 @@ export function PersonaCard({
           <>
             <strong>Domain specialist in Data &amp; AI.</strong> Strong ML
             project proof matching Data Science roles, missing backend stack.
+          </>
+        ) : isRohan ? (
+          <>
+            <strong>Infrastructure &amp; Systems Builder.</strong> Docker,
+            Kubernetes, and CI/CD pipelines matching Cloud &amp; DevOps roles.
+          </>
+        ) : isAnanya ? (
+          <>
+            <strong>Product UI &amp; Design Systems.</strong> Rich React,
+            TypeScript, and Tailwind proof with a targeted backend learning
+            path.
           </>
         ) : profile.is_preset ? (
           <>

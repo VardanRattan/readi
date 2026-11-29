@@ -86,10 +86,30 @@ export interface AuthSessionStatus {
   email?: string | null;
 }
 
+export interface DemoUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  headline: string;
+  description: string;
+  is_evaluator: boolean;
+  profile_id?: string | null;
+}
+
 export const api = {
   getHealth: () => request<HealthResponse>("/api/health"),
 
   getAuthSession: () => request<AuthSessionStatus>("/api/auth/session"),
+
+  getDemoUsers: () => request<DemoUser[]>("/api/auth/demo-users"),
+
+  demoLogin: (email: string) =>
+    request<AuthSessionStatus>("/api/auth/demo-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    }),
 
   requestEmailOtp: (email: string) =>
     request<{ message: string }>("/api/auth/request-otp", {

@@ -159,6 +159,143 @@ PRESET_PROFILES = [
         "experience": [],
         "raw_resume_text": "Priya Patel\nData Science & ML Student\nSkills: Python, SQL, Pandas, Scikit-Learn, PyTorch, Docker, Git, FastAPI\nProjects: Customer Churn Predictor (Pandas, Scikit-Learn, SQL), Deep Learning Vision Classifier (PyTorch, Git)",
     },
+    {
+        "id": "preset-rohan-verma",
+        "full_name": "Rohan Verma",
+        "headline": "Junior DevOps & Cloud Infrastructure Builder",
+        "email": "rohan.verma@example.com",
+        "is_preset": True,
+        "technical_skills": [
+            "Docker",
+            "Linux",
+            "Git",
+            "CI-CD",
+            "Kubernetes",
+            "Python",
+            "Bash",
+            "PostgreSQL",
+        ],
+        "soft_skills": ["Problem Solving", "Teamwork", "Adaptability"],
+        "projects": [
+            {
+                "title": "Automated Microservice CI/CD & GitOps Pipeline",
+                "description": "Configured automated CI/CD pipeline using Docker, Git, Linux, and GitHub Actions with automated linting and container deployments.",
+                "tech_stack": ["Docker", "CI-CD", "Git", "Linux"],
+                "url": "https://github.com/rohan/microservices-cicd",
+            },
+            {
+                "title": "Kubernetes Cluster Orchestrator",
+                "description": "Deployed multi-node container cluster with Kubernetes, Docker, and Linux shell automation scripts for health monitoring.",
+                "tech_stack": ["Kubernetes", "Docker", "Linux"],
+                "url": "https://github.com/rohan/k8s-cluster-orchestrator",
+            },
+            {
+                "title": "Cloud Infrastructure Log Aggregator",
+                "description": "Built log aggregation and metric collection service with Python, PostgreSQL, and Linux systemd daemons.",
+                "tech_stack": ["Python", "PostgreSQL", "Linux"],
+                "url": "https://github.com/rohan/infra-log-aggregator",
+            },
+        ],
+        "certifications": [
+            {
+                "name": "Docker Certified Associate",
+                "issuer": "Docker",
+                "year": "2024",
+            },
+            {
+                "name": "Linux Foundation Certified System Administrator",
+                "issuer": "Linux Foundation",
+                "year": "2023",
+            },
+        ],
+        "education": [
+            {
+                "degree": "B.S. in Information Systems",
+                "institution": "State Technical University",
+                "field": "Information Systems",
+                "graduation_year": "2024",
+                "gpa": "3.7",
+            }
+        ],
+        "experience": [
+            {
+                "role": "Cloud Operations Intern",
+                "company": "CloudScale Partner Labs",
+                "duration_months": 3,
+                "highlights": [
+                    "Maintained Docker containers and automated CI/CD deployment workflows",
+                    "Troubleshot Linux system performance and container networking with active teamwork",
+                ],
+            }
+        ],
+        "raw_resume_text": "Rohan Verma\nJunior DevOps & Cloud Infrastructure Builder\nExperience: Cloud Operations Intern (3 mos) with Docker & CI/CD\nProjects: Automated Microservice CI/CD (Docker, CI-CD, Linux), Kubernetes Cluster Orchestrator (Kubernetes, Docker), Cloud Infrastructure Log Aggregator (Python, PostgreSQL)",
+    },
+    {
+        "id": "preset-ananya-sen",
+        "full_name": "Ananya Sen",
+        "headline": "Frontend & UI Product Engineer | Design Systems",
+        "email": "ananya.sen@example.com",
+        "is_preset": True,
+        "technical_skills": [
+            "React",
+            "TypeScript",
+            "Tailwind",
+            "Next.js",
+            "Git",
+            "JavaScript",
+            "HTML",
+            "CSS",
+        ],
+        "soft_skills": ["Communication", "Teamwork", "Problem Solving"],
+        "projects": [
+            {
+                "title": "Accessible Design System & UI Kit",
+                "description": "Architected component library with React, TypeScript, and Tailwind conforming to WCAG AA accessibility standards.",
+                "tech_stack": ["React", "TypeScript", "Tailwind"],
+                "url": "https://github.com/ananya/design-system",
+            },
+            {
+                "title": "Real-Time Workspace Dashboard",
+                "description": "Built high-performance responsive web dashboard using Next.js, React, TypeScript, and Tailwind CSS with client state caching.",
+                "tech_stack": ["Next.js", "React", "TypeScript", "Tailwind"],
+                "url": "https://github.com/ananya/workspace-dashboard",
+            },
+            {
+                "title": "Collaborative Canvas Note Editor",
+                "description": "Created interactive drag-and-drop workspace application using TypeScript, JavaScript, and Git version control.",
+                "tech_stack": ["TypeScript", "JavaScript", "Git"],
+                "url": "https://github.com/ananya/canvas-notes",
+            },
+        ],
+        "certifications": [
+            {
+                "name": "Advanced React & TypeScript Engineering",
+                "issuer": "Frontend Masters",
+                "year": "2024",
+            }
+        ],
+        "education": [
+            {
+                "degree": "B.S. in Computer Science & Interactive Media",
+                "institution": "Metropolitan University",
+                "field": "Computer Science",
+                "graduation_year": "2025",
+                "gpa": "3.85",
+            }
+        ],
+        "experience": [
+            {
+                "role": "Frontend Developer Intern",
+                "company": "DesignStack Studio",
+                "duration_months": 4,
+                "highlights": [
+                    "Engineered reusable UI components in React and Tailwind CSS",
+                    "Collaborated across design and engineering teams with strong communication",
+                ],
+            }
+        ],
+        "raw_resume_text": "Ananya Sen\nFrontend & UI Product Engineer\nExperience: Frontend Developer Intern (4 mos) at DesignStack Studio\nProjects: Accessible Design System (React, TypeScript, Tailwind), Real-Time Workspace Dashboard (Next.js, TypeScript), Collaborative Canvas (TypeScript, Git)",
+    },
 ]
 
 PRESET_JDS = [

@@ -9,9 +9,7 @@ def test_workspace_requires_auth_but_health_is_public(auth_client):
     assert auth_client.get("/api/health").status_code == 200
     assert auth_client.get("/api/taxonomy/skills").status_code == 200
     assert auth_client.get("/api/profiles").status_code == 401
-    result = auth_client.post(
-        "/api/resume/parse-text", json={"raw_text": "x" * 40}
-    )
+    result = auth_client.post("/api/resume/parse-text", json={"raw_text": "x" * 40})
     assert result.status_code == 401
 
 
@@ -45,9 +43,7 @@ def test_email_otp_sign_in_sets_http_only_session_and_is_one_time(
         auth_router, "send_otp_email", lambda recipient, code: codes.append(code)
     )
 
-    request_result = auth_client.post(
-        "/api/auth/request-otp", json={"email": email}
-    )
+    request_result = auth_client.post("/api/auth/request-otp", json={"email": email})
     assert request_result.status_code == 202
     assert codes and re.fullmatch(r"\d{6}", codes[0])
 
@@ -75,11 +71,37 @@ def test_otp_request_is_rate_limited(auth_client, monkeypatch):
     email = f"rate-{uuid.uuid4().hex}@example.com"
     monkeypatch.setattr(settings, "AUTH_SECRET", "test-secret-with-more-than-32-bytes")
     monkeypatch.setattr(settings, "AUTH_ALLOWED_EMAILS", {email})
-    monkeypatch.setattr(
-        auth_router, "send_otp_email", lambda recipient, code: None
-    )
+    monkeypatch.setattr(auth_router, "send_otp_email", lambda recipient, code: None)
 
     first = auth_client.post("/api/auth/request-otp", json={"email": email})
     second = auth_client.post("/api/auth/request-otp", json={"email": email})
     assert first.status_code == 202
     assert second.status_code == 429
+
+
+def test_list_demo_users_and_demo_login(auth_client):
+    demo_users_res = auth_client.get("/api/auth/demo-users")
+    assert demo_users_res.status_code == 200
+    demo_users = demo_users_res.json()
+    assert len(demo_users) >= 5
+    assert any(u["email"] == "evaluator@readi.dev" for u in demo_users)
+    assert any(u["email"] == "meera.nair@example.com" for u in demo_users)
+
+    # Test demo login for evaluator
+    login_res = auth_client.post(
+        "/api/auth/demo-login", json={"email": "evaluator@readi.dev"}
+    )
+    assert login_res.status_code == 200
+    assert login_res.json()["authenticated"] is True
+    assert login_res.json()["email"] == "evaluator@readi.dev"
+    assert "httponly" in login_res.headers["set-cookie"].lower()
+
+    # Session is now authenticated
+    session_res = auth_client.get("/api/auth/session")
+    assert session_res.json()["authenticated"] is True
+
+    # Unauthorized demo email is rejected
+    invalid_res = auth_client.post(
+        "/api/auth/demo-login", json={"email": "attacker@evil.com"}
+    )
+    assert invalid_res.status_code == 403

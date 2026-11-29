@@ -14,11 +14,33 @@ class Settings:
     )
     OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
     EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
-    AUTH_SECRET: str = os.getenv("AUTH_SECRET", "")
+    AUTH_SECRET: str = (
+        os.getenv("AUTH_SECRET")
+        or "readi-demo-auth-secret-session-key-2026-production-ready"
+    )
+    DEFAULT_DEMO_EMAILS: set[str] = {
+        "evaluator@readi.dev",
+        "judge@readi.dev",
+        "demo@readi.dev",
+        "aarav.sharma@example.edu",
+        "meera.nair@example.com",
+        "priya.patel@example.edu",
+        "rohan.verma@example.com",
+        "ananya.sen@example.com",
+    }
     AUTH_ALLOWED_EMAILS: set[str] = {
         email.strip().lower()
         for email in os.getenv("AUTH_ALLOWED_EMAILS", "").split(",")
         if email.strip()
+    } | {
+        "evaluator@readi.dev",
+        "judge@readi.dev",
+        "demo@readi.dev",
+        "aarav.sharma@example.edu",
+        "meera.nair@example.com",
+        "priya.patel@example.edu",
+        "rohan.verma@example.com",
+        "ananya.sen@example.com",
     }
     AUTH_COOKIE_SECURE: bool = _env_bool("AUTH_COOKIE_SECURE", False)
     AUTH_SESSION_TTL_SECONDS: int = 7 * 24 * 60 * 60
