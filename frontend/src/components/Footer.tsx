@@ -14,16 +14,16 @@ export function Footer() {
 
       {/* Giant Hydras-style bottom watermark SVG wordmark touching the bottom edge */}
       <div
-        className="relative block w-full overflow-hidden pointer-events-none select-none leading-none -mb-1"
+        className="relative block w-full overflow-hidden pointer-events-none select-none leading-none -mb-1 pt-6"
         aria-hidden="true"
       >
         <svg
-          viewBox="0 50 1000 150"
-          className="relative block w-full align-bottom"
+          viewBox="0 0 1000 230"
+          className="relative block w-full align-bottom overflow-visible"
         >
           <text
             x="500"
-            y="200"
+            y="205"
             textAnchor="middle"
             textLength="980"
             lengthAdjust="spacingAndGlyphs"

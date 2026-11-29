@@ -223,13 +223,13 @@ button:not(:disabled):active {
 
 [class~="bg-[#2f5d50]"] {
   background-color: var(--accent-primary);
-  color: #0b1410;
+  color: #ffffff !important;
 }
 
 [class~="hover:bg-[#24493f]"]:hover,
 [class~="bg-[#24493f]"] {
   background-color: var(--accent-primary-hover);
-  color: #0b1410;
+  color: #ffffff !important;
 }
 
 [class~="hover:bg-[#c7d2fe]"]:hover {
@@ -387,6 +387,7 @@ button:not(:disabled):active {
 
 .home-hero-actions > button {
   background: var(--accent-primary);
+  color: #ffffff !important;
   box-shadow: 0 8px 18px -10px rgba(36, 88, 70, 0.8);
 }
 
@@ -1754,10 +1755,9 @@ button:not(:disabled):active {
 }
 
 .header-cta:hover,
-.persona-analyze-button:hover,
-.brand-icon:hover {
+.persona-analyze-button:hover {
   background: var(--accent-primary-hover);
-  color: #0b1410;
+  color: #ffffff !important;
 }
 
 .proof-preview,
@@ -2359,9 +2359,13 @@ body:has(.home-screen) main.workspace-main {
 }
 
 .home-screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  gap: clamp(52px, 8vw, 100px);
-  padding-bottom: 56px;
+  gap: clamp(48px, 6vw, 88px);
+  padding-bottom: 72px;
 }
 
 .home-screen > section:not(.home-hero) {
@@ -3299,17 +3303,20 @@ body:not(:has(.home-screen)) .screen:not(.home-screen) {
 .home-process-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid rgba(44, 66, 51, 0.13);
-  border-bottom: 1px solid rgba(44, 66, 51, 0.13);
+  border: 1px solid var(--line-hairline);
+  border-radius: 20px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
 .home-process-steps article {
   min-width: 0;
-  padding: 28px 30px 32px;
+  padding: 32px 34px 36px;
 }
 
 .home-process-steps article + article {
-  border-left: 1px solid rgba(44, 66, 51, 0.13);
+  border-left: 1px solid var(--line-hairline);
 }
 
 .home-process-steps article > span {

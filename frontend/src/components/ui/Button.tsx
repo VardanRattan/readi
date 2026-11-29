@@ -27,7 +27,7 @@ export function Button({
 
   const variantStyles: Record<ButtonVariant, string> = {
     primary:
-      "bg-[#2f5d50] hover:bg-[#254b40] text-white shadow-[0_8px_20px_-8px_rgba(47,93,80,0.5)] font-semibold border border-transparent disabled:opacity-50 hover:scale-[1.02]",
+      "bg-[#2f5d50] hover:bg-[#254b40] !text-white shadow-[0_8px_20px_-8px_rgba(47,93,80,0.5)] font-semibold border border-transparent disabled:opacity-50 hover:scale-[1.02]",
     secondary:
       "bg-white hover:bg-[#f8f6f1] text-[#1c1917] border border-black/[0.1] font-semibold shadow-2xs disabled:opacity-50 hover:border-black/[0.18]",
     ghost:

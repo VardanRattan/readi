@@ -79,21 +79,21 @@ export default function WorkspaceHome() {
       )}
 
       <section className="home-hero" aria-labelledby="home-title">
-        {/* Real hydras.software ambient hero video */}
+        {/* Ambient hero video confined cleanly with smooth canvas fade */}
         <video
           autoPlay
           loop
           muted
           playsInline
           poster="/landing/hero-poster.jpg"
-          className="pointer-events-none absolute inset-x-0 -top-40 z-0 h-[calc(100%+10rem)] w-full object-cover object-bottom opacity-90"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-85"
         >
           <source src="/landing/hero.mp4" type="video/mp4" />
         </video>
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/15 via-transparent to-white/40" />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#f8f6f1]/20 via-transparent via-50% to-[#f8f6f1]" />
 
         <div className="home-hero-copy">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(47,93,80,0.18)] bg-white/80 px-3.5 py-1 text-xs font-semibold text-[#2f5d50] mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(47,93,80,0.18)] bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#2f5d50] mb-4">
             <span className="size-1.5 rounded-full bg-[#2f5d50]" />
             Evidence-First Career Diagnostics
           </div>
@@ -126,11 +126,6 @@ export default function WorkspaceHome() {
           <span className="home-hero-scroll-line" />
           <span className="home-hero-scroll-dot" />
         </a>
-      </section>
-
-      {/* 3-Minute Judge Tour */}
-      <section aria-label="3-Minute Judge and Evaluator Demo Tour">
-        <JudgeDemoGuide />
       </section>
 
       <section className="home-process" aria-labelledby="how-it-works-title">
@@ -167,11 +162,9 @@ export default function WorkspaceHome() {
         </div>
       </section>
 
-      <section
-        aria-label="Evidence Depth Demonstration"
-        className="max-w-[820px] mx-auto w-full"
-      >
-        <ProofComparisonPreview />
+      {/* 3-Minute Judge Tour */}
+      <section aria-label="3-Minute Judge and Evaluator Demo Tour">
+        <JudgeDemoGuide />
       </section>
 
       <section aria-labelledby="personas-title">
