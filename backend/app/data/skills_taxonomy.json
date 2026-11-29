@@ -1,0 +1,677 @@
+{
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "technical",
+      "aliases": ["python3", "py"],
+      "prerequisites": [],
+      "estimated_hours": 8,
+      "why_it_matters": "Core foundational language for modern backend engineering, data processing, and APIs.",
+      "proof_project": "Build an asynchronous CLI or backend utility handling concurrent network requests and data processing.",
+      "resources": [
+        {
+          "title": "Python Official Tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "technical",
+      "aliases": ["fast-api", "starlette", "pydantic api"],
+      "prerequisites": ["python"],
+      "estimated_hours": 6,
+      "why_it_matters": "High-performance Python API framework standard for high-throughput microservices.",
+      "proof_project": "Develop a production-grade REST API with Pydantic v2 schemas, automated OpenAPI docs, and database pooling.",
+      "resources": [
+        {
+          "title": "FastAPI Documentation",
+          "url": "https://fastapi.tiangolo.com/"
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "technical",
+      "aliases": ["postgres", "psql", "pg"],
+      "prerequisites": ["sql"],
+      "estimated_hours": 8,
+      "why_it_matters": "Industry-standard relational database emphasizing ACID compliance, indexing, and complex queries.",
+      "proof_project": "Design a normalized database schema with migration scripts, B-Tree indexes, and complex JOIN transactions.",
+      "resources": [
+        {
+          "title": "PostgreSQL Tutorial",
+          "url": "https://www.postgresqltutorial.com/"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "technical",
+      "aliases": [
+        "dockerfile",
+        "docker-compose",
+        "containers",
+        "containerization"
+      ],
+      "prerequisites": ["linux"],
+      "estimated_hours": 6,
+      "why_it_matters": "Required by JD; currently listed without practical project proof.",
+      "proof_project": "Containerize an existing backend service with a multi-stage Dockerfile and docker-compose.",
+      "resources": [
+        {
+          "title": "Docker Official Get Started",
+          "url": "https://docs.docker.com/get-started/"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "technical",
+      "aliases": ["github", "version control", "vcs", "gitlab"],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Essential version control system for collaborative software development and code reviews.",
+      "proof_project": "Publish a well-structured open-source repository featuring feature branch workflows, PR templates, and atomic commit history.",
+      "resources": [
+        { "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2" }
+      ]
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "technical",
+      "aliases": ["redis-cache", "in-memory cache", "key-value store"],
+      "prerequisites": ["backend-architecture"],
+      "estimated_hours": 6,
+      "why_it_matters": "In-memory data store standard for fast caching, rate limiting, and pub/sub message brokering.",
+      "proof_project": "Implement caching and an API rate limiter middleware using Redis key expiration and atomic increments.",
+      "resources": [
+        { "title": "Redis University", "url": "https://university.redis.com/" }
+      ]
+    },
+    {
+      "id": "pytest",
+      "name": "Pytest",
+      "category": "technical",
+      "aliases": ["unit testing python", "py.test", "python testing"],
+      "prerequisites": ["python"],
+      "estimated_hours": 5,
+      "why_it_matters": "Leading automated testing framework ensuring reliable code quality and regression prevention.",
+      "proof_project": "Write a complete test suite with parameterization, fixture scoping, and mocked external network calls achieving >85% coverage.",
+      "resources": [
+        { "title": "Pytest Documentation", "url": "https://docs.pytest.org/" }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "technical",
+      "aliases": ["reactjs", "react.js"],
+      "prerequisites": ["javascript"],
+      "estimated_hours": 10,
+      "why_it_matters": "Dominant frontend UI library for component-based reactive user interfaces.",
+      "proof_project": "Build an interactive client dashboard with custom hooks, client-side caching, and optimistic UI updates.",
+      "resources": [{ "title": "React Docs", "url": "https://react.dev/" }]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "technical",
+      "aliases": ["ts"],
+      "prerequisites": ["javascript"],
+      "estimated_hours": 8,
+      "why_it_matters": "Typed superset of JavaScript catching runtime errors at compile time in modern production codebases.",
+      "proof_project": "Refactor a JavaScript codebase to strict TypeScript with generic API handlers and discriminated unions.",
+      "resources": [
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/"
+        }
+      ]
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind",
+      "category": "technical",
+      "aliases": ["tailwindcss", "tailwind css"],
+      "prerequisites": ["css"],
+      "estimated_hours": 4,
+      "why_it_matters": "Utility-first CSS framework enabling rapid, consistent design token implementation.",
+      "proof_project": "Craft a responsive design system with custom theme tokens, dark mode toggle, and fluid typography.",
+      "resources": [
+        { "title": "Tailwind CSS Docs", "url": "https://tailwindcss.com/docs" }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "technical",
+      "aliases": ["structured query language", "relational database"],
+      "prerequisites": [],
+      "estimated_hours": 6,
+      "why_it_matters": "Fundamental language for querying, updating, and managing relational databases.",
+      "proof_project": "Write complex analytical SQL queries utilizing window functions, CTEs, and aggregation pipelines.",
+      "resources": [{ "title": "SQLBolt", "url": "https://sqlbolt.com/" }]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "technical",
+      "aliases": ["linux cli", "bash", "shell scripting", "unix"],
+      "prerequisites": [],
+      "estimated_hours": 5,
+      "why_it_matters": "Foundational operating system environment for server hosting, containers, and deployment automation.",
+      "proof_project": "Automate server maintenance and backup tasks using Bash scripts, cron jobs, and process supervisors.",
+      "resources": [
+        { "title": "Linux Journey", "url": "https://linuxjourney.com/" }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "technical",
+      "aliases": ["js", "es6", "ecmascript"],
+      "prerequisites": [],
+      "estimated_hours": 8,
+      "why_it_matters": "Ubiquitous web scripting language powering frontend reactivity and Node runtime services.",
+      "proof_project": "Build an asynchronous event-driven application utilizing Promises, async/await, and DOM APIs without frameworks.",
+      "resources": [
+        {
+          "title": "MDN JavaScript Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "technical",
+      "aliases": ["css3", "stylesheets", "web styling"],
+      "prerequisites": ["html"],
+      "estimated_hours": 5,
+      "why_it_matters": "Core styling language for responsive layouts, typography, and accessible UI interactions.",
+      "proof_project": "Create a modern, accessible web layout using Flexbox, CSS Grid, custom properties, and media queries.",
+      "resources": [
+        {
+          "title": "MDN CSS Basics",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS"
+        }
+      ]
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "technical",
+      "aliases": ["html5", "semantic html"],
+      "prerequisites": [],
+      "estimated_hours": 3,
+      "why_it_matters": "Semantic foundation of all web interfaces ensuring accessibility and SEO compliance.",
+      "proof_project": "Construct an accessible multi-page document adhering to WCAG standards with proper ARIA landmarks.",
+      "resources": [
+        {
+          "title": "MDN HTML Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML"
+        }
+      ]
+    },
+    {
+      "id": "rest-apis",
+      "name": "REST APIs",
+      "category": "technical",
+      "aliases": ["rest", "restful api", "restful web services"],
+      "prerequisites": [],
+      "estimated_hours": 6,
+      "why_it_matters": "Architectural standard for stateless HTTP client-server communications.",
+      "proof_project": "Design and document a resource-oriented API adhering to HTTP status codes, pagination, and error contracts.",
+      "resources": [
+        { "title": "RESTful API Guidelines", "url": "https://restfulapi.net/" }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "technical",
+      "aliases": ["next.js", "nextjs app router", "next"],
+      "prerequisites": ["react", "typescript"],
+      "estimated_hours": 8,
+      "why_it_matters": "Premier React framework for server components, SSR, and production web applications.",
+      "proof_project": "Deploy a full-stack Next.js web application utilizing App Router, Server Actions, and dynamic routing.",
+      "resources": [
+        { "title": "Next.js Documentation", "url": "https://nextjs.org/docs" }
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "technical",
+      "aliases": ["node", "node.js"],
+      "prerequisites": ["javascript"],
+      "estimated_hours": 8,
+      "why_it_matters": "Event-driven runtime for building scalable server-side JavaScript applications.",
+      "proof_project": "Build an HTTP server with streaming responses, cluster worker threads, and event emitters.",
+      "resources": [
+        { "title": "Node.js Guides", "url": "https://nodejs.org/en/learn" }
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "category": "technical",
+      "aliases": ["express.js", "expressjs"],
+      "prerequisites": ["nodejs"],
+      "estimated_hours": 6,
+      "why_it_matters": "Minimalist and flexible web application framework for Node.js backend services.",
+      "proof_project": "Build a modular Express API server with centralized error handling middleware and authentication checks.",
+      "resources": [
+        { "title": "Express Getting Started", "url": "https://expressjs.com/" }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "technical",
+      "aliases": ["mongo", "nosql"],
+      "prerequisites": [],
+      "estimated_hours": 6,
+      "why_it_matters": "Document-oriented NoSQL database for flexible JSON schemas and rapid prototyping.",
+      "proof_project": "Implement an aggregation pipeline with compound indexes for document queries.",
+      "resources": [
+        { "title": "MongoDB University", "url": "https://learn.mongodb.com/" }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "technical",
+      "aliases": ["sqlite3"],
+      "prerequisites": ["sql"],
+      "estimated_hours": 4,
+      "why_it_matters": "Zero-configuration, serverless, self-contained SQL database engine ideal for embedded and local apps.",
+      "proof_project": "Implement an embedded persistent storage layer utilizing WAL mode, transactions, and custom indices.",
+      "resources": [
+        {
+          "title": "SQLite Official Documentation",
+          "url": "https://www.sqlite.org/docs.html"
+        }
+      ]
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD",
+      "category": "technical",
+      "aliases": [
+        "continuous integration",
+        "continuous deployment",
+        "github actions",
+        "gitlab ci"
+      ],
+      "prerequisites": ["git"],
+      "estimated_hours": 6,
+      "why_it_matters": "Automates testing, linting, building, and deploying software on every commit.",
+      "proof_project": "Set up a multi-stage GitHub Actions workflow that runs linters, unit tests, and builds docker containers on PRs.",
+      "resources": [
+        {
+          "title": "GitHub Actions Documentation",
+          "url": "https://docs.github.com/en/actions"
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "technical",
+      "aliases": ["amazon web services", "ec2", "s3", "lambda"],
+      "prerequisites": ["linux"],
+      "estimated_hours": 10,
+      "why_it_matters": "Leading cloud infrastructure provider offering compute, storage, and serverless architectures.",
+      "proof_project": "Deploy a containerized application to AWS ECS with S3 asset storage and an Application Load Balancer.",
+      "resources": [
+        {
+          "title": "AWS Skill Builder",
+          "url": "https://explore.skillbuilder.aws/"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "technical",
+      "aliases": ["k8s", "container orchestration"],
+      "prerequisites": ["docker"],
+      "estimated_hours": 12,
+      "why_it_matters": "Industry standard for automating container deployment, scaling, and operational management.",
+      "proof_project": "Deploy a resilient microservice application with Deployments, Services, ConfigMaps, and Ingress on Minikube.",
+      "resources": [
+        {
+          "title": "Kubernetes Basics",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+        }
+      ]
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "category": "technical",
+      "aliases": ["apollo graphql", "gql"],
+      "prerequisites": ["rest-apis"],
+      "estimated_hours": 7,
+      "why_it_matters": "Query language for APIs giving clients exact control over fetched data shapes.",
+      "proof_project": "Build a GraphQL schema with queries, mutations, dataloaders to prevent N+1 queries, and subscriptions.",
+      "resources": [
+        {
+          "title": "GraphQL Official Guide",
+          "url": "https://graphql.org/learn/"
+        }
+      ]
+    },
+    {
+      "id": "backend-architecture",
+      "name": "Backend Architecture",
+      "category": "technical",
+      "aliases": ["system design", "microservices", "api design"],
+      "prerequisites": [],
+      "estimated_hours": 10,
+      "why_it_matters": "Architectural principles governing data flow, decoupling, fault tolerance, and system scalability.",
+      "proof_project": "Document a high-level system design covering rate limiting, database replication, and message queues.",
+      "resources": [
+        {
+          "title": "System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        }
+      ]
+    },
+    {
+      "id": "data-structures-and-algorithms",
+      "name": "Data Structures & Algorithms",
+      "category": "technical",
+      "aliases": ["dsa", "algorithms", "data structures"],
+      "prerequisites": [],
+      "estimated_hours": 12,
+      "why_it_matters": "Foundational computer science principles for writing time and memory efficient algorithms.",
+      "proof_project": "Implement core data structures (trees, graphs, heaps) with benchmarked unit tests analyzing Big-O time complexity.",
+      "resources": [
+        {
+          "title": "Open Data Structures",
+          "url": "https://opendatastructures.org/"
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "category": "soft",
+      "aliases": [
+        "verbal communication",
+        "written communication",
+        "technical writing",
+        "presenting"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Crucial for articulating technical decisions, collaborating across teams, and documenting architectures.",
+      "proof_project": "Write a clear technical specification or Architectural Decision Record (ADR) detailing tradeoffs and milestones.",
+      "resources": [
+        {
+          "title": "Google Technical Writing Course",
+          "url": "https://developers.google.com/tech-writing"
+        }
+      ]
+    },
+    {
+      "id": "problem-solving",
+      "name": "Problem Solving",
+      "category": "soft",
+      "aliases": [
+        "analytical skills",
+        "troubleshooting",
+        "debugging",
+        "root cause analysis"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Core ability to systematically diagnose bugs, profile bottlenecks, and formulate resilient fixes.",
+      "proof_project": "Document a post-mortem report detailing a critical bug reproduction, root-cause trace, and permanent fix.",
+      "resources": [
+        {
+          "title": "Debugging Best Practices",
+          "url": "https://jvns.ca/blog/2019/06/23/a-few-debugging-resources/"
+        }
+      ]
+    },
+    {
+      "id": "teamwork",
+      "name": "Teamwork",
+      "category": "soft",
+      "aliases": [
+        "collaboration",
+        "cross-functional",
+        "peer review",
+        "pair programming"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Essential for delivering multi-contributor codebases, conducting PR reviews, and sprint planning.",
+      "proof_project": "Collaborate on a group repository conducting constructive PR code reviews and resolving merge conflicts.",
+      "resources": [
+        {
+          "title": "Code Review Best Practices",
+          "url": "https://google.github.io/eng-practices/review/"
+        }
+      ]
+    },
+    {
+      "id": "time-management",
+      "name": "Time Management",
+      "category": "soft",
+      "aliases": ["prioritization", "scrum", "agile", "sprint planning"],
+      "prerequisites": [],
+      "estimated_hours": 3,
+      "why_it_matters": "Ensures sprint deliverables, milestones, and hackathon prototypes are shipped reliably under deadlines.",
+      "proof_project": "Organize a project board with scoped issues, acceptance criteria, story points, and sprint burn-down.",
+      "resources": [
+        {
+          "title": "Agile Manifesto & Principles",
+          "url": "https://agilemanifesto.org/principles.html"
+        }
+      ]
+    },
+    {
+      "id": "adaptability",
+      "name": "Adaptability",
+      "category": "soft",
+      "aliases": ["quick learner", "flexibility", "self-learning"],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Vital in fast-paced software environments where toolchains, frameworks, and requirements shift.",
+      "proof_project": "Learn a new framework or runtime and deliver a functioning proof-of-concept prototype within 48 hours.",
+      "resources": [
+        {
+          "title": "Learn How to Learn",
+          "url": "https://www.coursera.org/learn/learning-how-to-learn"
+        }
+      ]
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "technical",
+      "aliases": ["pd", "dataframe", "data analysis", "data wrangling"],
+      "prerequisites": ["python"],
+      "estimated_hours": 6,
+      "why_it_matters": "Standard data manipulation and analysis library for structured tabular data in Python.",
+      "proof_project": "Clean, transform, and aggregate complex datasets with exploratory data analysis and time-series aggregations.",
+      "resources": [
+        {
+          "title": "Pandas Getting Started",
+          "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+        }
+      ]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "technical",
+      "aliases": ["np", "numerical python", "arrays"],
+      "prerequisites": ["python"],
+      "estimated_hours": 4,
+      "why_it_matters": "Fundamental package for scientific computing and multi-dimensional vector operations in Python.",
+      "proof_project": "Implement vectorized matrix computations and numerical algorithms without explicit Python loops.",
+      "resources": [
+        {
+          "title": "NumPy Quickstart",
+          "url": "https://numpy.org/doc/stable/user/quickstart.html"
+        }
+      ]
+    },
+    {
+      "id": "scikit-learn",
+      "name": "Scikit-Learn",
+      "category": "technical",
+      "aliases": ["sklearn", "scikit", "machine learning", "ml"],
+      "prerequisites": ["python", "pandas"],
+      "estimated_hours": 8,
+      "why_it_matters": "Go-to machine learning toolkit for feature engineering, classification, regression, and cross-validation.",
+      "proof_project": "Train, evaluate, and tune a cross-validated predictive model with hyperparameter grid search and metrics visualization.",
+      "resources": [
+        {
+          "title": "Scikit-Learn User Guide",
+          "url": "https://scikit-learn.org/stable/user_guide.html"
+        }
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "technical",
+      "aliases": ["torch", "deep learning", "neural networks", "nn"],
+      "prerequisites": ["python", "numpy"],
+      "estimated_hours": 10,
+      "why_it_matters": "Leading open-source deep learning framework for training and fine-tuning neural architectures.",
+      "proof_project": "Build and train a custom neural network module with GPU acceleration, data loaders, and validation tracking.",
+      "resources": [
+        {
+          "title": "PyTorch Tutorials",
+          "url": "https://pytorch.org/tutorials/"
+        }
+      ]
+    },
+    {
+      "id": "data-visualization",
+      "name": "Data Visualization",
+      "category": "technical",
+      "aliases": ["matplotlib", "seaborn", "dashboarding", "charts", "plotly"],
+      "prerequisites": ["python"],
+      "estimated_hours": 4,
+      "why_it_matters": "Communicates quantitative insights clearly to engineering teams and executive stakeholders.",
+      "proof_project": "Create publication-quality distribution plots, correlation heatmaps, and interactive charts.",
+      "resources": [
+        {
+          "title": "Seaborn Tutorial",
+          "url": "https://seaborn.pydata.org/tutorial.html"
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "category": "technical",
+      "aliases": ["django rest framework", "drf"],
+      "prerequisites": ["python"],
+      "estimated_hours": 8,
+      "why_it_matters": "High-level Python web framework encouraging rapid development and clean, pragmatic design.",
+      "proof_project": "Develop a multi-tenant web application using Django ORM, authentication, and REST API endpoints.",
+      "resources": [
+        {
+          "title": "Django Documentation",
+          "url": "https://docs.djangoproject.com/"
+        }
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "technical",
+      "aliases": [
+        "event streaming",
+        "message broker",
+        "pub-sub",
+        "event-driven"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 8,
+      "why_it_matters": "Distributed event streaming platform for high-performance data pipelines and streaming analytics.",
+      "proof_project": "Implement producer and consumer services streaming transactional events with partition keys and consumer groups.",
+      "resources": [
+        {
+          "title": "Apache Kafka Quickstart",
+          "url": "https://kafka.apache.org/quickstart"
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "name": "System Design",
+      "category": "technical",
+      "aliases": [
+        "distributed systems",
+        "scalability",
+        "load balancing",
+        "caching",
+        "microservices architecture"
+      ],
+      "prerequisites": ["backend-architecture"],
+      "estimated_hours": 10,
+      "why_it_matters": "Critical for architecting scalable, fault-tolerant software systems and microservices.",
+      "proof_project": "Design a high-throughput URL shortener or feed system with rate limiting, read-replicas, and caching.",
+      "resources": [
+        {
+          "title": "System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        }
+      ]
+    },
+    {
+      "id": "analytical-thinking",
+      "name": "Analytical Thinking",
+      "category": "soft",
+      "aliases": [
+        "data-driven",
+        "root cause analysis",
+        "structured thinking",
+        "quantitative analysis"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Enables engineers to dissect complex ambiguous problems, isolate root causes, and evaluate tradeoffs.",
+      "proof_project": "Author an incident postmortem or technical tradeoff analysis dissecting system latency anomalies.",
+      "resources": [
+        {
+          "title": "Structured Problem Solving",
+          "url": "https://hbr.org/2017/01/a-step-by-step-guide-to-problem-solving"
+        }
+      ]
+    },
+    {
+      "id": "critical-thinking",
+      "name": "Critical Thinking",
+      "category": "soft",
+      "aliases": ["evaluation", "tradeoff evaluation", "decision making"],
+      "prerequisites": [],
+      "estimated_hours": 4,
+      "why_it_matters": "Fosters rigorous technical judgment in selecting dependencies, architectures, and design tradeoffs.",
+      "proof_project": "Draft an Architecture Decision Record (ADR) analyzing pros/cons and failure modes of competing designs.",
+      "resources": [
+        {
+          "title": "Architectural Decision Records",
+          "url": "https://adr.github.io/"
+        }
+      ]
+    }
+  ]
+}

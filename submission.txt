@@ -1,0 +1,21 @@
+What we are building
+We are building Readi, a web platform that helps students and young job seekers see how well their skills match a target job role, where they fall short, and what to work on before applying.
+
+Users upload a PDF or text resume (with an editable review step) or fill out a profile covering technical skills, soft skills, projects, certifications, education, and experience, then paste or pick a target job description. Readi extracts skills from both sides, checks whether each skill is backed by real project or work proof rather than just listed as a keyword, and calculates two scores: a JD Compatibility Score and an overall Job Readiness Score. It sorts skills into strong, weak/unproven, and missing, then builds a prioritized roadmap of mini-projects to close the gaps, along with a live "What-If" simulator to preview score gains as items get completed.
+
+Why we are building it
+Most resume checkers only count keyword matches. Students end up stuffing buzzwords onto their resume without knowing if they actually have enough proof, and they still do not know what to learn or build next. We want a practical tool that shows what a candidate has genuinely proved, highlights weak or missing areas, and gives a clear step-by-step path to become job-ready for a specific role.
+
+Core features
+- Profile builder and PDF/text resume upload with editable review (technical skills, soft skills, projects, certs, education, experience)
+- Target job description input and preset job roles with automated skill extraction
+- Dual scoring: JD Compatibility Score and overall Job Readiness Score across 6 pillars
+- Skill diagnosis separating strong skills (backed by projects/work), weak/unproven skills, and missing skills with evidence details
+- Personalized skill-development roadmap with concrete proof projects and a live "What-If" score simulator
+
+Tech stack
+- Frontend: Next.js (TypeScript, Tailwind CSS, mobile-responsive, running on Bun)
+- Backend: FastAPI (Python 3.12)
+- Database: SQLite with SQLModel
+- Resume & Skill Matching: PyMuPDF for PDF extraction + fastembed (all-MiniLM-L6-v2) for deterministic local semantic matching
+- Local GPU AI: Ollama (qwen2.5:3b) running locally for resume/JD structuring and project-tailored roadmap advice (no paid external API dependency)

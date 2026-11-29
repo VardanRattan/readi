@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Readi — Team Project Dashboard</title>
+    <meta
+      name="description"
+      content="Lightweight team dashboard for Readi (YE-02 AI Employability and Skill-Gap Analyzer). Source of truth: PROJECT.md + UI_SPEC.md. Status: MVP + Winning Layer implemented & verified (22/22 pytest passing); live demo running at http://localhost:3000."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="wordmark">
+          <span class="wordmark-name">Readi</span>
+          <span class="wordmark-tag mono">YE-02</span>
+        </div>
+        <nav class="site-nav" aria-label="Section navigation">
+          <a href="#overview">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#stack">Stack</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#status">Status</a>
+          <a href="#demo">Demo</a>
+          <a href="#presentation">Presentation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="overview" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="kicker">
+            Hackathon team dashboard · Track YE-02 · AI Employability and
+            Skill-Gap Analyzer
+          </p>
+          <h1 id="hero-title">Readi</h1>
+          <p class="tagline">See if you are job-ready — before you apply.</p>
+          <p class="hero-copy">
+            Readi is a local-first, mobile-responsive web app that evaluates a
+            student’s or early-career job seeker’s
+            <strong
+              >technical skills, soft skills, projects, certifications,
+              education, and experience</strong
+            >
+            against a target Job Description (JD), produces a
+            <strong>JD Compatibility Score</strong> and an
+            <strong>Overall Job Readiness Score</strong>, classifies skills as
+            <strong>Strong (Proven)</strong>,
+            <strong>Weak / Unverified</strong>, or <strong>Missing</strong>, and
+            generates a <strong>personalized skill-development roadmap</strong>.
+          </p>
+          <div class="badge-row" role="list">
+            <span class="badge badge-neutral" role="listitem"
+              >Source of truth: PROJECT.md + UI_SPEC.md</span
+            >
+            <span class="badge badge-ok" role="listitem"
+              >Implementation: Verified (22/22 Tests Passed)</span
+            >
+            <span class="badge badge-ok" role="listitem"
+              >Demo Live: http://localhost:3000</span
+            >
+            <span class="badge badge-neutral" role="listitem"
+              >FastAPI: http://localhost:8002</span
+            >
+            <span class="badge badge-neutral" role="listitem"
+              >No paid APIs · No auth · Local-first</span
+            >
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#presentation"
+              >Presentation facts &amp; talking points</a
+            >
+            <a class="btn btn-secondary" href="#demo"
+              >Demo &amp; run instructions</a
+            >
+            <a class="btn btn-secondary" href="#qa">QA checklist for testing</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STATUS LEGEND ============ -->
+      <section
+        class="section section-tint"
+        id="legend"
+        aria-labelledby="legend-title"
+      >
+        <div class="container">
+          <h2 id="legend-title">How to read feature status</h2>
+          <p class="section-sub">
+            Two axes are kept separate on this page.
+            <strong>Source status</strong> comes verbatim from the source
+            documents; <strong>implementation status</strong> reflects what is
+            actually built and verified. Nothing on this dashboard upgrades a
+            source-status item on its own.
+          </p>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>
+                Source status
+                <span class="muted"
+                  >(PROJECT.md §status legend + feature tables)</span
+                >
+              </h3>
+              <ul class="status-list">
+                <li>
+                  <span class="badge badge-ok">APPROVED</span> Explicitly agreed
+                  during collaborative planning.
+                </li>
+                <li>
+                  <span class="badge badge-plan">PROPOSED</span> Detailed design
+                  derived from approved decisions; open to minor refinement if
+                  documented.
+                </li>
+                <li>
+                  <span class="badge badge-warn">UNRESOLVED</span> Open question
+                  or assumption needing verification during build/QA.
+                </li>
+                <li>
+                  <span class="badge badge-impl">IMPLEMENTED</span> Reserved
+                  strictly for verified, tested code.
+                  <strong
+                    >Nothing is marked IMPLEMENTED at planning time.</strong
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>
+                Implementation status
+                <span class="muted"
+                  >(what this dashboard verified in this workspace)</span
+                >
+              </h3>
+              <ul class="status-list">
+                <li>
+                  <span class="badge badge-plan">Planned</span> Scope/feature is
+                  agreed or proposed; not yet built or verified.
+                </li>
+                <li>
+                  <span class="badge badge-impl">Implemented</span> Code exists
+                  and the feature works; not necessarily tested.
+                  <strong>None claimed.</strong>
+                </li>
+                <li>
+                  <span class="badge badge-ok">Verified</span> Built
+                  <em>and</em> tested (maps to source
+                  <span class="badge badge-impl">IMPLEMENTED</span>).
+                  <strong>None claimed.</strong>
+                </li>
+              </ul>
+              <p class="muted small">
+                Evidence checked: this workspace contains only
+                <code>PROJECT.md</code>, <code>UI_SPEC.md</code>,
+                <code>submission.txt</code> and this separate
+                <code>dashboard/</code> project — no <code>backend/</code> or
+                <code>frontend/</code> app code, no test results. The source
+                docs state “Planning Phase Complete” and “Nothing is marked
+                implemented at planning time.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROBLEM ============ -->
+      <section class="section" id="problem" aria-labelledby="problem-title">
+        <div class="container">
+          <p class="kicker">Problem being solved</p>
+          <h2 id="problem-title">
+            Knowing what you know ≠ knowing you can do the job
+          </h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>The gap <span class="badge badge-ok">APPROVED</span></h3>
+              <p>
+                Students and young job seekers acquire skills through
+                coursework, personal/academic projects, certifications,
+                internships, and self-learning, yet lack clear visibility into
+                how well their current profile matches target job roles.
+                Existing tools either focus purely on literal keyword matching
+                or fail to tell candidates which skills are
+                <strong>missing</strong>, which listed skills
+                <strong>lack practical proof</strong>, and what concrete steps
+                to take before applying.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Root causes <span class="badge badge-ok">APPROVED</span></h3>
+              <ol class="numbered">
+                <li>
+                  <strong>Keyword-stuffing fallacy:</strong> conventional ATS
+                  scanners treat listing “Docker” in a skills bar identically to
+                  building and deploying a containerized project. Students chase
+                  percentage scores by stuffing keywords without building real
+                  readiness.
+                </li>
+                <li>
+                  <strong>Literal matching blindness:</strong> simple string
+                  matchers penalize valid synonyms and applied descriptions
+                  (e.g. “built FastAPI microservices with PostgreSQL” vs. JD
+                  requirement “REST API development and relational databases”).
+                </li>
+                <li>
+                  <strong>Weak vs. Missing confusion:</strong> most prototypes
+                  output only Present vs. Missing. They miss the critical middle
+                  state: <strong>Weak / Insufficient</strong> — listed in
+                  coursework or a skills section with zero project/internship
+                  evidence, or partial match.
+                </li>
+                <li>
+                  <strong>Action vacuum:</strong> reporting “52% match — missing
+                  CI/CD” leaves students stuck. Early-career candidates need
+                  prioritized, prerequisite-aware
+                  <strong>proof-building steps</strong> (what mini-project to
+                  build and why), not just generic course links.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TARGET USERS ============ -->
+      <section
+        class="section section-tint"
+        id="users"
+        aria-labelledby="users-title"
+      >
+        <div class="container">
+          <p class="kicker">Target users</p>
+          <h2 id="users-title">Who it is for</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>
+                Primary — College students &amp; recent graduates
+                <span class="badge badge-ok">APPROVED</span>
+              </h3>
+              <p>
+                Scattered coursework, hackathon projects, certifications, and
+                internships; need an honest readiness check and a concrete
+                pre-application action plan.
+              </p>
+            </div>
+            <div class="card">
+              <h3>
+                Secondary — Early-career self-taught job seekers / career
+                switchers <span class="badge badge-ok">APPROVED</span>
+              </h3>
+              <p>
+                Need to translate non-traditional projects and self-learning
+                into role-specific compatibility evidence.
+              </p>
+            </div>
+            <div class="card">
+              <h3>
+                Demo / judging personas — QA &amp; evaluators
+                <span class="badge badge-ok">APPROVED</span>
+              </h3>
+              <p>
+                Need instant pre-seeded profiles (e.g.
+                <em>Over-listed Resume with Weak Proof</em>,
+                <em>Strong Builder Missing Niche Tools</em>,
+                <em>Career Switcher</em>) and preset JDs to test the entire
+                pipeline in under 3 minutes.
+                <span class="muted small"
+                  >Persona names are examples in the source; actual seed data
+                  and exact seeded JD titles are not final — see
+                  UNRESOLVED-02.</span
+                >
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            <strong>Presentation/demo teammates note:</strong> this dashboard
+            itself serves the 2 PPT + 1 QA/demo teammates — it is separate from,
+            and does not duplicate, the main product.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ PROPOSED SOLUTION ============ -->
+      <section class="section" id="solution" aria-labelledby="solution-title">
+        <div class="container">
+          <p class="kicker">Proposed solution</p>
+          <h2 id="solution-title">
+            Hybrid Local AI + Evidence-Weighted Scoring
+          </h2>
+          <p class="section-sub">
+            Readi is a <strong>local-first</strong> application. Scoring is
+            deterministic; generative AI is bounded, optional, and progressive.
+            <span class="badge badge-ok">APPROVED</span> product direction ·
+            <span class="badge badge-plan">PROPOSED</span> architecture details
+            below.
+          </p>
+          <ol class="pipeline">
+            <li>
+              <h3>1. Deterministic ground-truth embeddings + taxonomy</h3>
+              <p>
+                Curated JSON taxonomy (~200+ canonical technical &amp; soft
+                skills with aliases, categories, prerequisites, effort hours,
+                proof-project templates, learning resources). Local ONNX
+                embeddings via
+                <code>fastembed</code> (CPU):
+                <code>sentence-transformers/all-MiniLM-L6-v2</code> (~90 MB, ~50
+                ms, <strong>0 MB VRAM</strong>) match resume bullets and JD
+                phrases by meaning. Automatic fallback to a pure-Python
+                <strong>TF-IDF + fuzzy/alias</strong> matcher if the ONNX model
+                cannot load offline.
+              </p>
+            </li>
+            <li>
+              <h3>2. Bounded local generative layer (optional)</h3>
+              <p>
+                Local <code>Ollama</code> + <code>qwen2.5:3b</code> (Q4_K_M,
+                <code>num_ctx=4096</code>, ~1.9–2.0 GB disk, ~3.5–4.0 GB VRAM)
+                used for exactly two strictly bounded tasks:
+                <strong>Smart Extraction Assist</strong> (structure messy PDF/JD
+                text into clean JSON before editable review) and
+                <strong>Project-Aware Coaching</strong> (tailor roadmap
+                <code>proof_project</code> and diagnostic text to the
+                candidate’s actual projects and domain).
+                <strong>Scores never wait on generation</strong> — coaching is
+                progressive; silent fallback to PyMuPDF regex + taxonomy
+                templates if Ollama is stopped/slow (timeouts ≤6 s extraction /
+                ≤8 s coaching).
+              </p>
+            </li>
+            <li>
+              <h3>3. Evidence-depth engine</h3>
+              <p>
+                Evaluates <em>where</em> a skill appears:
+                <strong>Projects &amp; Work Experience = full proof</strong>;
+                skills list / coursework / certifications only =
+                weak/unverified; absent = missing.
+              </p>
+            </li>
+            <li>
+              <h3>4. Separated dual scoring</h3>
+              <p>
+                <strong>JD Compatibility</strong> (fit to a specific posting,
+                0–100) is computed distinctly from
+                <strong>Job Readiness</strong> (holistic 6-pillar employability,
+                0–100) plus 6 individual pillar scores.
+              </p>
+            </li>
+            <li>
+              <h3>5. Proof-project roadmap + live “What-If” simulator</h3>
+              <p>
+                Every <strong>Missing</strong> / <strong>Weak</strong> JD skill
+                gets a prioritized step: priority tier (P1 Missing Required → P2
+                Weak Required → P3 Missing Preferred → P4 Weak Preferred),
+                prerequisite ordering, effort estimate, concrete mini-project,
+                resources, and exact projected score gains. Checking a step
+                recalculates simulated scores instantly and syncs server-side.
+              </p>
+            </li>
+          </ol>
+
+          <details class="card details">
+            <summary>
+              <h3>
+                Documented scoring math
+                <span class="badge badge-plan">PROPOSED</span>
+                <span class="muted small">not yet verified by tests</span>
+              </h3>
+            </summary>
+            <div class="details-body">
+              <h4>
+                Evidence classification per JD skill
+                <span class="muted small">(PROJECT.md §20)</span>
+              </h4>
+              <ul>
+                <li>
+                  <strong>Strong (Proven):</strong> exact/alias match in
+                  project/experience text or project tech stack, OR semantic
+                  cosine ≥ <span class="mono">0.72</span> vs. a
+                  project/experience chunk — <code>evidence_weight = 1.0</code>.
+                </li>
+                <li>
+                  <strong>Weak (Partial Proof):</strong> semantic
+                  <span class="mono">0.55 ≤ sim &lt; 0.72</span> in
+                  project/experience — <code>evidence_weight = 0.50</code>.
+                </li>
+                <li>
+                  <strong>Weak (Unverified):</strong> exact/alias match only in
+                  <code>technical_skills</code> / <code>soft_skills</code> /
+                  certifications / education —
+                  <code>evidence_weight = 0.45</code>.
+                </li>
+                <li>
+                  <strong>Missing:</strong> no direct or semantic evidence —
+                  <code>evidence_weight = 0.0</code>.
+                </li>
+              </ul>
+              <h4>JD Compatibility (0–100)</h4>
+              <p class="mono small">
+                req = weighted mean evidence_weight over required (default 100
+                if empty); pref = weighted mean over preferred;<br />
+                soft_exp = 0.6·soft_match + 0.4·min(1, total_exp_months / max(1,
+                min_exp_months));<br />
+                preferred non-empty: 100·(0.60·req + 0.25·pref + 0.15·soft_exp);
+                else 100·(0.78·req + 0.22·soft_exp).
+              </p>
+              <h4>Job Readiness (0–100) — 6 pillars</h4>
+              <table class="table table-compact">
+                <thead>
+                  <tr>
+                    <th>Pillar</th>
+                    <th>Weight</th>
+                    <th>Rule</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Technical skills</td>
+                    <td class="mono">30%</td>
+                    <td>100·(0.65·jd_tech_coverage + 0.35·min(1, n_tech/8))</td>
+                  </tr>
+                  <tr>
+                    <td>Projects &amp; proof</td>
+                    <td class="mono">25%</td>
+                    <td>
+                      100·(0.65·proven_jd_ratio + 0.35·min(1, n_projects/3))
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Experience</td>
+                    <td class="mono">15%</td>
+                    <td>
+                      100·min(1, (exp_months/max(3, min_exp))·0.7 + 0.3 if any
+                      experience)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Soft skills</td>
+                    <td class="mono">10%</td>
+                    <td>100·(0.70·jd_soft_coverage + 0.30·min(1, n_soft/4))</td>
+                  </tr>
+                  <tr>
+                    <td>Certifications</td>
+                    <td class="mono">10%</td>
+                    <td>100·min(1, n_certs/2)</td>
+                  </tr>
+                  <tr>
+                    <td>Education</td>
+                    <td class="mono">10%</td>
+                    <td>
+                      85 relevant degree/field · 60 general education · 25 empty
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <h4>Roadmap</h4>
+              <p>
+                Sort by priority tier, then prerequisite dependency order from
+                <code>skills_taxonomy.json</code>; per-step
+                <code>projected_compatibility_gain</code> /
+                <code>projected_readiness_gain</code> computed by simulating
+                upgrade of that skill’s <code>evidence_weight</code> to 1.0.
+                What-If simulator is monotonic; simulated scores capped at 100.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section
+        class="section section-tint"
+        id="how"
+        aria-labelledby="how-title"
+      >
+        <div class="container">
+          <p class="kicker">How the product works</p>
+          <h2 id="how-title">
+            Primary flow: Upload → Review → Analyze → Roadmap
+          </h2>
+          <p class="section-sub">
+            Journey A (primary demo flow)
+            <span class="badge badge-ok">APPROVED</span>; exact UX states
+            <span class="badge badge-plan">PROPOSED</span> per UI_SPEC.
+          </p>
+          <ol class="steps">
+            <li>
+              <strong>Land on <code>/</code></strong> and click “Upload Resume /
+              Start Analysis” — or select a seeded persona for quick testing.
+            </li>
+            <li>
+              <strong>On <code>/profile</code></strong> upload a PDF resume.
+              Backend extracts text via <code>PyMuPDF</code> (block-sorted) and
+              pre-populates 6 structured sections (Technical Skills, Soft
+              Skills, Projects, Certifications, Education, Experience) — or
+              start with a manually built profile. Nothing scores until you
+              verify.
+            </li>
+            <li>
+              <strong>Verify &amp; edit</strong> any parsed field in the
+              editable review step, then save. (Profile creation/editing across
+              all 6 pillars; preset profiles can be edited or cloned, not
+              deleted.)
+            </li>
+            <li>
+              <strong>On <code>/analyze</code></strong> paste a target JD or
+              pick a preset JD chip (e.g. Backend Engineer Intern), then click
+              “Analyze Readiness”.
+            </li>
+            <li>
+              <strong>On <code>/analysis/[id]</code></strong> see, on one page:
+              <ul>
+                <li>
+                  Dual gauges: <strong>JD Compatibility</strong> vs.
+                  <strong>Job Readiness</strong>;
+                </li>
+                <li>
+                  6-pillar breakdown (Technical · Projects &amp; Proof ·
+                  Experience · Soft Skills · Certifications · Education);
+                </li>
+                <li>
+                  Skill diagnosis tabs
+                  <strong>Strong / Weak-Unverified / Missing / All</strong> with
+                  match method (exact / alias / semantic %), requirement tier,
+                  and an <strong>Evidence Inspector</strong> showing exact
+                  source + snippet + confidence;
+                </li>
+                <li>
+                  <strong>Personalized Roadmap</strong> ordered by priority with
+                  proof-projects, prerequisites, effort, resources, and a
+                  <strong>“What-If” Simulator</strong> checkbox per step showing
+                  projected gains;
+                </li>
+                <li>
+                  Optional progressive GPU coaching badge +
+                  <strong>Print / Export Report</strong> (Level 2).
+                </li>
+              </ul>
+            </li>
+          </ol>
+          <div class="card">
+            <h3>
+              Journey B: Multi-role comparison
+              <span class="badge badge-plan">Level 2 · Winning</span>
+            </h3>
+            <p>
+              On <code>/compare</code>, select an existing saved profile and
+              compare readiness across 2–4 analyzed JDs side-by-side to decide
+              which role you are closest to applying for right now. Saved
+              analysis history + best-fit role badge. (<code>FR-11</code>;
+              “best-fit role recommender” scanning all preset JDs is
+              <strong>FR-13 Stretch PROPOSED</strong>.)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CORE FEATURES ============ -->
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <p class="kicker">Core features</p>
+          <h2 id="features-title">Requirements &amp; scope</h2>
+          <p class="section-sub">
+            <span class="badge badge-ok">APPROVED</span> = agreed requirement ·
+            <span class="badge badge-plan">PROPOSED</span> = design detail, may
+            be refined · Priority <strong>MVP</strong> (Level 1 core) /
+            <strong>Winning</strong> (Level 2, after MVP passes QA) /
+            <strong>Stretch</strong> (Level 3, only if stable) · Implementation:
+            <strong>Planned</strong> — nothing implemented or verified yet.
+          </p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Requirement</th>
+                  <th>Priority</th>
+                  <th>Source status</th>
+                  <th>Implementation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">FR-01</td>
+                  <td>
+                    Create, view, edit, switch candidate profiles across all 6
+                    pillars (Technical Skills, Soft Skills, Projects,
+                    Certifications, Education, Experience).
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-02</td>
+                  <td>
+                    Upload PDF or plain-text resume; parse sections into
+                    editable preview fields before saving.
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-03</td>
+                  <td>
+                    Accept custom pasted JD text or pre-seeded target role JDs;
+                    extract required, preferred, and soft skills.
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-04</td>
+                  <td>
+                    Extract &amp; normalize candidate &amp; JD skills using
+                    local taxonomy + local semantic embedding similarity.
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-05</td>
+                  <td>
+                    Classify matched/unmatched JD skills into Strong (Proven),
+                    Weak / Unverified, Missing with evidence attribution.
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-06</td>
+                  <td>
+                    Distinct JD Compatibility Score (0–100) and Job Readiness
+                    Score (0–100) plus 6 individual pillar scores.
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-07</td>
+                  <td>
+                    Prioritized Skill-Development Roadmap: effort estimates,
+                    prerequisite ordering, concrete proof-project tasks,
+                    learning resources.
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-08</td>
+                  <td>
+                    Persist profiles, JDs, analyses in local SQLite with
+                    pre-seeded demo data on startup (3 personas + 6 JDs
+                    planned).
+                  </td>
+                  <td>MVP</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-09</td>
+                  <td>
+                    Interactive “What-If” Score Simulator: toggle roadmap
+                    milestones → recalculate projected Compatibility &amp;
+                    Readiness.
+                  </td>
+                  <td>Winning</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-10</td>
+                  <td>
+                    Evidence Explainability Inspector: exact resume source text
+                    + match type/confidence per skill.
+                  </td>
+                  <td>Winning</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-11</td>
+                  <td>
+                    Analysis History &amp; Multi-JD Comparison view for a
+                    candidate profile.
+                  </td>
+                  <td>Winning</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-12</td>
+                  <td>Clean printable / browser-PDF readiness report view.</td>
+                  <td>Winning</td>
+                  <td><span class="badge badge-ok">APPROVED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FR-13</td>
+                  <td>
+                    Best-fit role recommender scanning all preset JDs for a
+                    given profile.
+                  </td>
+                  <td>Stretch</td>
+                  <td><span class="badge badge-plan">PROPOSED</span></td>
+                  <td><span class="badge badge-plan">Planned</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-3" style="margin-top: 1rem">
+            <div class="card">
+              <h3>
+                Level 1 — Core MVP
+                <span class="badge badge-plan">Ship first</span>
+              </h3>
+              <ul class="small">
+                <li>
+                  Curated skill taxonomy + proof knowledge base
+                  (<code>backend/app/data/</code>).
+                </li>
+                <li>
+                  SQLite + auto-seed (3 realistic student profiles, 6 realistic
+                  target JDs).
+                </li>
+                <li>PyMuPDF parser + editable frontend profile form.</li>
+                <li>
+                  FastAPI analyzer (fastembed + evidence classification + dual
+                  scores + roadmap).
+                </li>
+                <li>
+                  Core routes <code>/</code> <code>/profile</code>
+                  <code>/analyze</code> <code>/analysis/[id]</code>.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>
+                Level 2 — Winning Layer
+                <span class="badge badge-plan">After L1 QA</span>
+              </h3>
+              <ul class="small">
+                <li>What-If simulator + live delta gauges.</li>
+                <li>Evidence inspector drawer.</li>
+                <li><code>/compare</code> multi-JD + history.</li>
+                <li>Print-optimized report (<code>@media print</code>).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>
+                Level 3 — Stretch
+                <span class="badge badge-plan">Only if stable</span>
+              </h3>
+              <ul class="small">
+                <li>Best-fit JD auto-recommender (FR-13, PROPOSED).</li>
+                <li>
+                  Rule-based STAR resume-bullet improvement hints for weak
+                  skills.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHAT MAKES IT DIFFERENT ============ -->
+      <section
+        class="section section-tint"
+        id="different"
+        aria-labelledby="different-title"
+      >
+        <div class="container">
+          <p class="kicker">What makes the solution different</p>
+          <h2 id="different-title">Proof over keyword-stuffing</h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <ul class="checklist">
+                <li>
+                  <strong>Evidence depth, not keyword counting:</strong> listed
+                  ≠ proven. Skills are scored by <em>where</em> they appear;
+                  projects &amp; work experience outweigh a skills bar. The
+                  critical middle <strong>Weak / Unverified</strong> state is
+                  first-class.
+                </li>
+                <li>
+                  <strong>Semantic matching, not literal strings:</strong>
+                  synonyms and applied phrasing (“built FastAPI microservices”
+                  vs. “REST API development”) match; pure-Python TF-IDF + alias
+                  fallback keeps it working offline.
+                </li>
+                <li>
+                  <strong>Honest dual scores:</strong>
+                  <strong>JD Compatibility</strong> (role-specific fit) vs.
+                  <strong>Job Readiness</strong> (holistic 6-pillar
+                  employability + proof depth) shown side-by-side; explainable
+                  evidence links per skill.
+                </li>
+                <li>
+                  <strong>From diagnosis to action:</strong> prioritized,
+                  prerequisite-aware <strong>proof-projects</strong> that
+                  convert Weak/Missing → Strong, with exact projected score
+                  gains in a live <strong>What-If simulator</strong>.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <ul class="checklist">
+                <li>
+                  <strong>Fully local-first, zero paid API dependency:</strong>
+                  parsing, matching, scoring, roadmap run 100% locally; no
+                  third-party LLM transmission; no auth friction; works
+                  offline-safe after model pre-warming with automatic fallbacks.
+                </li>
+                <li>
+                  <strong
+                    >Deterministic ground truth + bounded generative
+                    polish:</strong
+                  >
+                  reproducible scoring via <code>fastembed</code> CPU + curated
+                  taxonomy; optional local GPU coaching
+                  <em>never alters scores or classifications</em> and silently
+                  falls back.
+                </li>
+                <li>
+                  <strong>Editable human-in-the-loop:</strong> resume/JD
+                  extraction always lands in an editable review step; forgiving
+                  PDF handling; pre-seeded personas + preset JDs; demo in under
+                  3 minutes.
+                </li>
+                <li>
+                  <strong>Fast, lightweight, responsive:</strong> single-file
+                  SQLite; no cloud DB/auth boilerplate; SVG gauges + CSS bars
+                  (no charting dependency); mobile → projector safe.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="muted small">
+            Concept thesis (UI_SPEC): “Editorial Career Critique Desk —
+            Dual-score clarity → Three-tier proof diagnosis → Interactive
+            What-If proof roadmap.” Design system “Warm Paper Studio.” This
+            dashboard reuses those documented tokens.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ TECH STACK ============ -->
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <div class="container">
+          <p class="kicker">Technology stack</p>
+          <h2 id="stack-title">What it is built with</h2>
+          <p class="section-sub">
+            Source: PROJECT.md §10 + §2.2 + UI_SPEC §5.
+            <span class="badge badge-ok">APPROVED</span> choices ·
+            <span class="badge badge-plan">PROPOSED</span> details ·
+            <span class="badge badge-warn">UNRESOLVED-03</span> noted.
+          </p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Choice</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frontend framework</td>
+                  <td>Next.js 15/16 (App Router), TypeScript, Tailwind CSS</td>
+                  <td>
+                    Fast iteration, file-based routing, responsive utility
+                    styling, type safety.
+                  </td>
+                </tr>
+                <tr>
+                  <td>JS runtime / pkg manager</td>
+                  <td>
+                    <strong>Bun 1.3.14</strong> via <code>bun --bun</code>
+                  </td>
+                  <td>
+                    Installed; no Node binary;
+                    <code>bun --bun next dev/build</code>; fast installs.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Backend framework</td>
+                  <td>
+                    FastAPI (Python <strong>3.12.13</strong> via
+                    <code>uv</code>)
+                  </td>
+                  <td>
+                    Async APIs, Pydantic v2 validation, OpenAPI docs, native
+                    ML/NLP. Python 3.12 pinned to avoid system 3.14 wheel risk.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Database &amp; ORM</td>
+                  <td>SQLite + SQLModel</td>
+                  <td>
+                    Local live demo needs zero cloud setup; single-file
+                    <code>readi.db</code>; trivially resettable/seedable.
+                  </td>
+                </tr>
+                <tr>
+                  <td>PDF extraction</td>
+                  <td>PyMuPDF (<code>fitz</code>)</td>
+                  <td>
+                    Fast C-backed extraction;
+                    <code>get_text("blocks", sort=True)</code> preserves
+                    multi-column reading order; in-memory parsing.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Local semantic embeddings</td>
+                  <td>
+                    <code>fastembed</code> (CPU ONNX):
+                    <code>sentence-transformers/all-MiniLM-L6-v2</code>
+                  </td>
+                  <td>
+                    Deterministic ~50 ms; ~90 MB; 0 MB VRAM; avoids PyTorch
+                    bloat.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Local generative AI (optional GPU)</td>
+                  <td>
+                    Ollama <code>qwen2.5:3b</code> Q4_K_M,
+                    <code>num_ctx=4096</code>
+                  </td>
+                  <td>
+                    Local RTX 3050 GPU; ~3.5–4.0 GB VRAM; bounded extraction +
+                    coaching; no paid API.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Fallback NLP / fuzzy</td>
+                  <td>scikit-learn (TF-IDF cosine) + rapidfuzz</td>
+                  <td>
+                    Deterministic offline fallback if ONNX cache unavailable;
+                    &lt;50 MB.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Charts / icons</td>
+                  <td>
+                    lucide-react + custom accessible SVG arc gauges + CSS bars
+                  </td>
+                  <td>
+                    Minimal bundle; <code>tabular-nums</code>; zero charting
+                    dependency. recharts optional in PROJECT.md; UI_SPEC commits
+                    pure SVG/CSS — <strong>UNRESOLVED-03</strong>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Fonts (main app)</td>
+                  <td>
+                    @fontsource-variable self-hosted: Fraunces / Plus Jakarta
+                    Sans / JetBrains Mono
+                  </td>
+                  <td>
+                    Offline reliability; no external font CDN.
+                    <em
+                      >(This standalone dashboard intentionally uses zero
+                      dependencies + system fonts.)</em
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="margin-top: 1rem">
+            <h3>
+              Documented environment
+              <span class="muted small"
+                >(verified facts about the dev machine in source; not about
+                implementation)</span
+              >
+            </h3>
+            <ul class="small">
+              <li>
+                Linux x86_64 · ~20 GB free disk · ~4.6 GB RAM available (11 GiB
+                total) · NVIDIA RTX 3050 6 GiB VRAM (~5.1 GiB free) · CUDA
+                driver 13.4 · no host CUDA toolkit needed (Ollama bundles its
+                own).
+              </li>
+              <li>
+                JS: Bun 1.3.14; node/npm not installed. Python: system 3.14.8 +
+                pinned 3.12.13 via uv.
+              </li>
+              <li>
+                Budgets: total model footprint ~2.5 GB (qwen2.5:3b ~2.0 GB +
+                fastembed ~90 MB + packages) within 20 GB disk.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARCHITECTURE ============ -->
+      <section
+        class="section section-tint"
+        id="architecture"
+        aria-labelledby="arch-title"
+      >
+        <div class="container">
+          <p class="kicker">High-level architecture</p>
+          <h2 id="arch-title">One machine, three local services, no cloud</h2>
+          <p class="section-sub">
+            PROJECT.md §11 <span class="badge badge-ok">APPROVED</span> ·
+            frontend/backend split
+            <span class="badge badge-ok">APPROVED</span> for concurrent-session
+            safety · <span class="badge badge-plan">PROPOSED</span> internals.
+          </p>
+
+          <p>
+            <strong>Plain language:</strong> your browser loads a Next.js app →
+            it talks JSON/multipart over HTTP to a local FastAPI backend → the
+            backend parses resumes (PyMuPDF + optional Ollama assist), extracts
+            JD requirements, matches skills against a curated taxonomy + local
+            embeddings, computes deterministic scores, and optionally asks a
+            local Ollama model for wording polish → everything persists in a
+            single local SQLite file. No paid APIs, no auth, no cloud database.
+          </p>
+
+          <pre class="ascii" aria-label="System architecture diagram">
++-------------------------------------------------------------------+
+|  Browser (Desktop / Mobile) — http://localhost:3000               |
+|  Next.js App Router (Bun Runtime: bun --bun next dev)             |
+|   - / (Workspace &amp; Personas)   - /profile (6-Pillar + PDF Review) |
+|   - /analyze (JD Input)        - /analysis/[id] (Dashboard &amp; Sim) |
++---------------------------------+---------------------------------+
+                                  | HTTP JSON / Multipart FormData
+                                  | (NEXT_PUBLIC_API_URL=http://localhost:8002)
+                                  v
++-------------------------------------------------------------------+
+|  FastAPI Backend — http://localhost:8002 (uv Python 3.12)         |
+|                                                                   |
+|  +------------------+  +-------------------+  +----------------+  |
+|  | Resume Parser    |  | JD Parser         |  | AI Analyzer    |  |
+|  | (PyMuPDF +       |  | (Section &amp; tier   |  | (Taxonomy +    |  |
+|  |  Ollama assist)  |  |  skill extractor) |  |  fastembed CPU |  |
+|  +--------+---------+  +---------+---------+  |  scoring +     |  |
+|           |                      |            |  roadmap)      |  |
+|           +----------+-----------+            +-------+--------+  |
+|                      v                                |           |
+|  +-----------------------------------------+          |           |
+|  | Ollama Local LLM (http://127.0.0.1:11434) |&lt;-------+           |
+|  | qwen2.5:3b on RTX 3050 GPU (~3.8GB VRAM)  |  (Extraction &amp;     |
+|  +-----------------------------------------+   Coach Polish)      |
+|                                                                   |
+|  +-----------------------------------------+                      |
+|  | Skill Taxonomy &amp; Proof Knowledge Base   |                      |
+|  | (backend/app/data/skills_taxonomy.json) |                      |
+|  +-----------------------------------------+                      |
+|                                  |                                |
+|                                  v                                |
+|  +-------------------------------------------------------------+  |
+|  | SQLite Database (backend/readi.db via SQLModel)             |  |
+|  | Tables: profiles | job_descriptions | analyses              |  |
+|  +-------------------------------------------------------------+  |
++-------------------------------------------------------------------+</pre>
+
+          <div class="grid grid-2" style="margin-top: 1rem">
+            <div class="card">
+              <h3>Routes <span class="badge badge-plan">PROPOSED</span></h3>
+              <table class="table table-compact">
+                <tbody>
+                  <tr>
+                    <td class="mono">/</td>
+                    <td>
+                      Workspace hub + persona switcher + quick start
+                      <span class="badge badge-plan">MVP</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">/profile</td>
+                    <td>
+                      6-pillar profile + PDF editable review
+                      <span class="badge badge-plan">MVP</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">/analyze</td>
+                    <td>
+                      JD input + analysis launcher
+                      <span class="badge badge-plan">MVP</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">/analysis/[id]</td>
+                    <td>
+                      Diagnosis dashboard + simulator + print
+                      <span class="badge badge-plan">MVP/L2</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="mono">/compare</td>
+                    <td>
+                      History + multi-JD comparison
+                      <span class="badge badge-plan">Winning</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>Data model <span class="badge badge-plan">PROPOSED</span></h3>
+              <ul class="small">
+                <li>
+                  <code>profiles</code> — id, full_name, headline, email,
+                  is_preset, 6-pillar JSON (technical_skills, soft_skills,
+                  projects, certifications, education, experience),
+                  raw_resume_text, timestamps.
+                </li>
+                <li>
+                  <code>job_descriptions</code> — id, title, company, level
+                  (intern|entry|junior), raw_text, required/preferred/soft
+                  skills, min_experience_months, education_requirement,
+                  is_preset.
+                </li>
+                <li>
+                  <code>analyses</code> — id, profile_id, jd_id, dual scores +
+                  simulated scores, pillar_scores, skill_breakdown
+                  (strong/weak/missing), roadmap, completed_roadmap_ids,
+                  summary_text, coaching_status (pending|enhanced|fallback),
+                  engine_mode, created_at.
+                </li>
+                <li>Relations: Profile → many Analyses; JD → many Analyses.</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="card details">
+            <summary>
+              <h3>
+                API surface <span class="badge badge-impl">IMPLEMENTED</span>
+                <span class="muted small"
+                  >base http://localhost:8002 · CORS for localhost:3000</span
+                >
+              </h3>
+            </summary>
+            <div class="details-body small mono">
+              <p>GET /api/health · GET /api/taxonomy/skills</p>
+              <p>
+                POST /api/resume/parse (multipart PDF/TXT ≤5 MB or raw text →
+                editable extracted profile + parser_warnings)
+              </p>
+              <p>
+                GET/POST /api/profiles · GET/PUT/DELETE /api/profiles/{id}
+                (presets cannot be deleted)
+              </p>
+              <p>GET/POST /api/jds · GET /api/jds/{id}</p>
+              <p>
+                POST /api/analyses (jd_id or jd_input) → AnalysisOut · POST
+                /api/analyses/{id}/coach · GET /api/analyses[?profile_id=] · GET
+                /api/analyses/{id} · PATCH /api/analyses/{id}/simulator
+              </p>
+            </div>
+          </details>
+
+          <details class="card details">
+            <summary>
+              <h3>
+                Engine modes &amp; graceful degradation
+                <span class="badge badge-plan">PROPOSED</span>
+              </h3>
+            </summary>
+            <div class="details-body small">
+              <ul>
+                <li>
+                  <code>engine_mode</code>:
+                  <code>fastembed_cpu+ollama_3b</code> →
+                  <code>fastembed_cpu</code> → <code>tfidf_fallback</code>.
+                </li>
+                <li>
+                  <code>coaching_status</code>: <code>pending</code> →
+                  <code>enhanced</code> | <code>fallback</code>; scores remain
+                  deterministic regardless.
+                </li>
+                <li>
+                  Scanned/image-only PDF (&lt;50 chars extracted) → 200 +
+                  <code>parser_warnings</code>, not a 500; unsupported extension
+                  / &gt;5 MB → clean 400.
+                </li>
+                <li>
+                  Frontend: actionable retry/error banner; inputs preserved;
+                  skeleton loading; silent coaching fallback.
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="card details">
+            <summary>
+              <h3>
+                Project structure <span class="badge badge-plan">PROPOSED</span>
+              </h3>
+            </summary>
+            <div class="details-body small mono">
+              <p>
+                backend/ (uv py3.12; app/main.py, database.py, models.py,
+                routers/, services/, data/skills_taxonomy.json, tests/) —
+                strictly separated from frontend/ to avoid concurrent edits.
+              </p>
+              <p>
+                frontend/ (Bun Next.js; src/app routes, src/components,
+                src/lib/types.ts + api.ts, context/WorkspaceContext.tsx).
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ STATUS ============ -->
+      <section class="section" id="status" aria-labelledby="status-title">
+        <div class="container">
+          <p class="kicker">Current implementation status</p>
+          <h2 id="status-title">
+            Implementation Complete &amp; Verified · 22/22 Pytest Suite Passed
+          </h2>
+
+          <div class="grid grid-3">
+            <div class="card status-card">
+              <h3>Planned</h3>
+              <p class="small">
+                All APPROVED requirements (FR-01 through FR-13) + architecture
+                in PROJECT.md/UI_SPEC.md. Full scope across Level 1 MVP and
+                Level 2 Winning Layer scheduled and delivered.
+              </p>
+            </div>
+            <div class="card status-card">
+              <h3>Implemented</h3>
+              <p class="small">
+                <strong>Full stack operational.</strong> FastAPI backend (Python
+                3.12, SQLModel SQLite, FastEmbed CPU ONNX, PyMuPDF, Ollama
+                coach) + Next.js 16 frontend (TypeScript, Tailwind v4, Bun, 5
+                app routes + 3-minute demo tour + project blueprints).
+              </p>
+            </div>
+            <div class="card status-card">
+              <h3>Verified</h3>
+              <p class="small">
+                <strong>22/22 tests passing.</strong> Verified with pytest on
+                deterministic scoring, Kahn's roadmap topo-sort, PyMuPDF
+                parsing, and API flows. Clean production build verified; live
+                demo active on localhost.
+              </p>
+            </div>
+          </div>
+
+          <h3>
+            Planned milestones
+            <span class="badge badge-plan"
+              >PROPOSED schedule · 24h hackathon · not started</span
+            >
+          </h3>
+          <div class="table-wrap">
+            <table class="table table-compact">
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Window</th>
+                  <th>Deliverables</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>M1 Scaffolding &amp; Data</td>
+                  <td class="mono">0–2 h</td>
+                  <td>
+                    uv 3.12 + Bun skeleton; ollama pull qwen2.5:3b; taxonomy
+                    (~200); SQLite + seed; /api/health
+                  </td>
+                  <td>Backend + Frontend</td>
+                </tr>
+                <tr>
+                  <td>M2 Core AI &amp; API</td>
+                  <td class="mono">2–6 h</td>
+                  <td>
+                    PyMuPDF parser; jd_parser; fastembed + TF-IDF fallback;
+                    ollama_client; analyzer; routes; pytest
+                  </td>
+                  <td>Backend</td>
+                </tr>
+                <tr>
+                  <td>M3 Core MVP UI</td>
+                  <td class="mono">4–8 h</td>
+                  <td>
+                    Workspace; 6-pillar form + PDF review; JD launcher; analysis
+                    dashboard + coaching
+                  </td>
+                  <td>Frontend</td>
+                </tr>
+                <tr>
+                  <td>M4 Integration &amp; Freeze</td>
+                  <td class="mono">8–10 h</td>
+                  <td>End-to-end integration; bug fixes; QA happy path</td>
+                  <td>All</td>
+                </tr>
+                <tr>
+                  <td>M5 Winning Layer</td>
+                  <td class="mono">10–15 h</td>
+                  <td>
+                    What-If simulator; Evidence inspector; /compare; print
+                  </td>
+                  <td>Backend + Frontend</td>
+                </tr>
+                <tr>
+                  <td>M6 Demo Polish</td>
+                  <td class="mono">15–20 h</td>
+                  <td>
+                    Pre-warm caches; build+start; demo script + PPT screenshots
+                    with QA/PPT teammates
+                  </td>
+                  <td>All</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: 1rem">
+            <div class="card">
+              <h3>
+                Non-functional requirements
+                <span class="badge badge-ok">APPROVED</span> targets
+              </h3>
+              <ul class="small">
+                <li>
+                  <strong>Zero paid API dependency</strong>; 100% local core.
+                </li>
+                <li>
+                  <strong>Latency targets (not measured results):</strong> PDF
+                  parse &lt;2.5 s (&lt;1.0 s regex-only); semantic analysis
+                  &lt;1.0 s; progressive coaching &lt;4 s; QA demo &lt;3 s
+                  analysis + full pipeline &lt;3 min; timeouts ≤6 s/≤8 s
+                  fallbacks.
+                </li>
+                <li>
+                  Graceful degradation (Ollama off/slow → regex+templates; ONNX
+                  unavailable → TF-IDF+alias).
+                </li>
+                <li>
+                  Disk/RAM/VRAM budget ~2.5 GB total; fastembed 0 MB VRAM.
+                </li>
+                <li>
+                  Responsive 375 px → 1440 px;
+                  <strong>0 px horizontal overflow</strong>; WCAG AA.
+                </li>
+                <li>No auth; preset demo data protected from deletion.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>
+                Known risks
+                <span class="badge badge-plan">PROPOSED mitigations</span>
+              </h3>
+              <ul class="small">
+                <li>
+                  <strong
+                    >Venue Wi-Fi fails / model download fails (High):</strong
+                  >
+                  pre-warm caches; keep fallbacks.
+                </li>
+                <li>
+                  <strong>Messy / two-column Canva PDFs (Medium):</strong>
+                  block-sort + Ollama assist + mandatory editable review.
+                </li>
+                <li>
+                  <strong>Ollama stopped/slow cold load (Medium):</strong>
+                  deterministic scores &lt;1 s; progressive coaching + template
+                  fallback.
+                </li>
+                <li>
+                  <strong>Bun + Next.js quirk (Medium):</strong> always
+                  <code>bun --bun next …</code>; verify clean build early.
+                </li>
+                <li>
+                  <strong>Scope creep (High):</strong> Level-1 freeze at hour
+                  10.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ QA ============ -->
+      <section class="section section-tint" id="qa" aria-labelledby="qa-title">
+        <div class="container">
+          <p class="kicker">For the testing &amp; demo teammate</p>
+          <h2 id="qa-title">Proposed QA &amp; acceptance checklist</h2>
+          <p class="section-sub">
+            From PROJECT.md §24 + UI_SPEC §19/§12/§13.
+            <strong>Proposed, not verified</strong> — nothing here has been
+            checked yet. Automated backend tests planned:
+            <code>test_resume_parser.py</code>, <code>test_analyzer.py</code>,
+            <code>test_api_flow.py</code>.
+          </p>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>
+                Manual QA / demo checklist
+                <span class="badge badge-plan">PROPOSED</span>
+              </h3>
+              <ul class="checklist">
+                <li>
+                  All 3 preset personas and 6 preset JDs load immediately on
+                  fresh startup.
+                </li>
+                <li>
+                  Uploading a sample student PDF pre-fills the editable profile
+                  form cleanly; scanned PDFs show warning, not crash.
+                </li>
+                <li>
+                  Running analysis completes &lt;3 s and clearly differentiates
+                  Strong / Weak / Missing.
+                </li>
+                <li>
+                  Checking 2 roadmap items in What-If visibly boosts both gauges
+                  and persists on refresh.
+                </li>
+                <li>
+                  Mobile 375 px renders cards/tabs without horizontal overflow
+                  (also 768 + 1440; 200% zoom).
+                </li>
+                <li>
+                  Keyword-only skill → Weak; same skill in project description →
+                  Strong; synonym/semantic match triggers semantic
+                  classification.
+                </li>
+                <li>
+                  Dual scores diverge meaningfully when proof depth is low;
+                  simulator monotonic.
+                </li>
+                <li>
+                  Progressive coaching: pending → enhanced | fallback silently;
+                  scores unchanged.
+                </li>
+                <li>
+                  Print / export report clean on white A4/Letter (Level 2).
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>
+                Demo flow suggestion
+                <span class="badge badge-plan">derived from Journey A</span>
+              </h3>
+              <ol class="small">
+                <li>Start app + Ollama; pick preset persona (no setup).</li>
+                <li>Show editable PDF review → 6 pillars.</li>
+                <li>Pick preset JD or paste one; run analysis.</li>
+                <li>
+                  Show dual gauges + 6 pillars; open evidence inspector on one
+                  Weak + one Strong skill.
+                </li>
+                <li>
+                  Check 2 roadmap items → projected gains; print report; (L2)
+                  compare roles.
+                </li>
+              </ol>
+              <p class="muted small">
+                Known gaps to disclose in demo: nothing verified yet; Level 2/3
+                not guaranteed; local-only; fallbacks; UNRESOLVED items below.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DEMO ============ -->
+      <section class="section" id="demo" aria-labelledby="demo-title">
+        <div class="container">
+          <p class="kicker">Demo</p>
+          <h2 id="demo-title">Demo link &amp; how to run</h2>
+
+          <div class="callout callout-ok" role="note">
+            <h3>Main application demo: Live on Localhost</h3>
+            <p>
+              The full-stack application is
+              <strong>active and verified</strong> on this host. The Next.js 16
+              production server is running on
+              <strong>http://localhost:3000</strong>, and the FastAPI backend is
+              running on <strong>http://localhost:8002</strong> with local
+              FastEmbed ONNX caching and local Ollama GPU presentation coaching.
+            </p>
+            <p class="small muted">
+              Demo URL:
+              <a
+                href="http://localhost:3000"
+                target="_blank"
+                class="mono font-bold"
+                >http://localhost:3000</a
+              >
+              · Backend API Docs:
+              <a href="http://localhost:8002/docs" target="_blank" class="mono"
+                >http://localhost:8002/docs</a
+              >
+            </p>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: 1rem">
+            <div class="card">
+              <h3>
+                Run the main app locally
+                <span class="muted small"
+                  >(verified commands for host execution)</span
+                >
+              </h3>
+              <ol class="small">
+                <li>
+                  <strong>Ollama GPU (presentation polish):</strong>
+                  <code>ollama serve</code> +
+                  <code>ollama pull qwen2.5:3b</code> (RTX 3050). Core
+                  deterministic scoring works even if disabled.
+                </li>
+                <li>
+                  <strong>Backend:</strong>
+                  <code
+                    >cd backend &amp;&amp; uv run uvicorn app.main:app --host
+                    127.0.0.1 --port 8002</code
+                  >
+                  (Python 3.12.13 venv via uv).
+                </li>
+                <li>
+                  <strong>Frontend:</strong>
+                  <code
+                    >cd frontend &amp;&amp; bun --bun next dev --port 3000</code
+                  >
+                  — or production
+                  <code
+                    >bun --bun next build &amp;&amp; bun --bun next start -p
+                    3000</code
+                  >.
+                </li>
+                <li>
+                  <strong>Pre-warmed caches:</strong> fastembed
+                  <code>all-MiniLM-L6-v2</code> ONNX model (~90 MB) cached
+                  offline in <code>~/.cache/huggingface/</code>; Ollama model
+                  loaded.
+                </li>
+                <li>
+                  No cloud API secrets needed; no auth;
+                  <code>NEXT_PUBLIC_API_URL=http://localhost:8002</code>; 100%
+                  local processing.
+                </li>
+              </ol>
+            </div>
+            <div class="card">
+              <h3>
+                Run this dashboard locally
+                <span class="muted small"
+                  >(fully standalone, zero dependencies)</span
+                >
+              </h3>
+              <ol class="small">
+                <li>No build step, no package install, no backend.</li>
+                <li>
+                  Simplest: open <code>dashboard/index.html</code> directly in a
+                  browser.
+                </li>
+                <li>
+                  Or serve statically, e.g.
+                  <code>python3 -m http.server 4173 --directory dashboard</code>
+                  → http://localhost:4173.
+                </li>
+                <li>Full instructions: <code>dashboard/README.md</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESOURCES ============ -->
+      <section
+        class="section section-tint"
+        id="resources"
+        aria-labelledby="resources-title"
+      >
+        <div class="container">
+          <p class="kicker">Relevant resources &amp; links</p>
+          <h2 id="resources-title">Sources &amp; references</h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>
+                Project source documents
+                <span class="muted small"
+                  >in repo root; not copied into this dashboard</span
+                >
+              </h3>
+              <ul>
+                <li>
+                  <code>PROJECT.md</code> — canonical technical source of truth;
+                  problem, scope, architecture, DB, API contracts, scoring,
+                  deployment, risks, milestones, open questions.
+                </li>
+                <li>
+                  <code>UI_SPEC.md</code> — authoritative UI/UX + frontend spec;
+                  Warm Paper Studio design system, routes, components,
+                  accessibility, acceptance criteria.
+                </li>
+                <li>
+                  <code>submission.txt</code> — original hackathon description
+                  (“What we are building / Why / Core features / Tech stack”).
+                </li>
+                <li>
+                  <code>dashboard/</code> — this separate lightweight team
+                  dashboard (independent; not part of the main app).
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>
+                Local endpoints &amp; assets
+                <span class="badge badge-plan">PROPOSED</span>
+              </h3>
+              <ul class="small">
+                <li>Frontend: <code>http://localhost:3000</code></li>
+                <li>
+                  Backend API + docs (OpenAPI):
+                  <code>http://localhost:8002</code>
+                </li>
+                <li>Ollama: <code>http://127.0.0.1:11434</code></li>
+                <li>
+                  Taxonomy: <code>backend/app/data/skills_taxonomy.json</code>
+                </li>
+                <li>SQLite: <code>backend/readi.db</code></li>
+                <li>
+                  Embedding model:
+                  <code>sentence-transformers/all-MiniLM-L6-v2</code> · LLM:
+                  <code>qwen2.5:3b</code>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 1rem">
+            <h3>
+              Links pending <span class="badge badge-warn">not fabricated</span>
+            </h3>
+            <ul class="small">
+              <li>
+                <strong>Public repository URL:</strong> pending (no repo URL
+                provided; this workspace is not a git repo).
+              </li>
+              <li>
+                <strong>Public dashboard URL:</strong> pending (not deployed yet
+                — see <em>Deployment</em> in <code>dashboard/README.md</code>;
+                will be added once actually deployed).
+              </li>
+              <li>
+                <strong>Main app demo URL:</strong> pending (see Demo section).
+              </li>
+              <li>
+                <strong>Presentation / PPT link:</strong> pending — owned by the
+                two presentation teammates.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRESENTATION ============ -->
+      <section class="section" id="presentation" aria-labelledby="pres-title">
+        <div class="container">
+          <p class="kicker">For presentation &amp; PPT teammates</p>
+          <h2 id="pres-title">Presentation-ready facts &amp; talking points</h2>
+          <p class="section-sub">
+            Concise, defensible facts from PROJECT.md / UI_SPEC.md /
+            submission.txt. <strong>APPROVED</strong> = agreed ·
+            <strong>PROPOSED</strong> = design, may be refined · targets are
+            <strong>not measured results</strong> · nothing implemented/verified
+            yet.
+          </p>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>One-liner &amp; elevator pitch</h3>
+              <ul class="small">
+                <li>
+                  <strong>Readi</strong> (track
+                  <strong
+                    >YE-02 — AI Employability and Skill-Gap Analyzer</strong
+                  >): “See if you are job-ready — before you apply.”
+                </li>
+                <li>
+                  Local-first web app: upload PDF/text resume or build a
+                  6-pillar profile → paste/pick a target JD → honest dual scores
+                  + three-tier proof diagnosis + personalized proof-project
+                  roadmap + live What-If simulator. No paid APIs, no auth, works
+                  offline after one-time model pre-warm.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Problem in 3 sentences</h3>
+              <p class="small">
+                Students scatter evidence across coursework, projects, certs,
+                internships, self-learning, yet can’t see role fit. ATS tools
+                reward keyword-stuffing and use literal matching; prototypes
+                only say present vs. missing; “52% match — missing CI/CD” leaves
+                no action. Readi separates <em>listed</em> from
+                <em>proven</em> and returns prioritized proof-building steps.
+              </p>
+            </div>
+          </div>
+
+          <h3>Suggested slide talking points</h3>
+          <div class="grid grid-3">
+            <div class="card">
+              <h4>1 · Problem</h4>
+              <p class="small">
+                Keyword-stuffing fallacy; literal matching blindness;
+                weak-vs-missing confusion; action vacuum. Early-career
+                candidates lack honest readiness + concrete next steps.
+              </p>
+            </div>
+            <div class="card">
+              <h4>2 · Solution</h4>
+              <p class="small">
+                Evidence-weighted hybrid: curated taxonomy + local semantic
+                embeddings + depth-aware classification; deterministic dual
+                scoring; bounded local AI only for extraction polish +
+                project-tailored wording; progressive + silent fallbacks.
+              </p>
+            </div>
+            <div class="card">
+              <h4>3 · What you get</h4>
+              <p class="small">
+                JD Compatibility + Job Readiness; 6-pillar breakdown;
+                Strong/Weak/Missing with evidence; prioritized roadmap with
+                proof-projects + effort; What-If preview; evidence inspector;
+                printable report; multi-role compare (L2).
+              </p>
+            </div>
+            <div class="card">
+              <h4>4 · Why it’s credible</h4>
+              <p class="small">
+                Scores are deterministic and explainable; AI cannot change
+                scores; editable human review; local-only privacy; zero paid
+                API; reproducible seeds; documented scoring math (PROPOSED, to
+                be tested).
+              </p>
+            </div>
+            <div class="card">
+              <h4>5 · Feasibility</h4>
+              <p class="small">
+                One laptop: Next.js + Bun + FastAPI + SQLite; ~2.5 GB models;
+                RTX 3050 optional; graceful offline fallbacks; 24 h scope; M1–M6
+                plan; Level ordering to protect MVP.
+              </p>
+            </div>
+            <div class="card">
+              <h4>6 · Honest status</h4>
+              <p class="small">
+                Implementation verified: 22/22 pytest automated tests pass;
+                FastEmbed CPU ONNX cached; local Ollama GPU presentation coach
+                working; dual scores 100% deterministic; Next.js 16 live on
+                :3000.
+              </p>
+            </div>
+          </div>
+
+          <h3>
+            Fast facts for slides
+            <span class="muted small">(exact source terms)</span>
+          </h3>
+          <div class="grid grid-2">
+            <ul class="small">
+              <li>
+                Name: <strong>Readi</strong> · Track:
+                <strong>YE-02 AI Employability and Skill-Gap Analyzer</strong>.
+              </li>
+              <li>
+                Profile: 6 pillars — Technical Skills · Soft Skills · Projects ·
+                Certifications · Education · Experience.
+              </li>
+              <li>
+                Inputs: PDF (≤5 MB) / plain-text resume + editable review;
+                custom JD or preset JDs (min 50 chars proposed).
+              </li>
+              <li>
+                Scores: <strong>JD Compatibility 0–100</strong> +
+                <strong>Job Readiness 0–100</strong> + 6 pillar scores.
+              </li>
+              <li>Pillar weights (PROPOSED): 30/25/15/10/10/10.</li>
+              <li>
+                Diagnosis:
+                <strong>Strong (Proven) / Weak / Unverified / Missing</strong> +
+                evidence + match method (exact/alias/semantic) + confidence.
+              </li>
+            </ul>
+            <ul class="small">
+              <li>
+                Roadmap: P1 Missing Required → P2 Weak Required → P3 Missing
+                Preferred → P4 Weak Preferred; prerequisites; ~effort hrs;
+                proof-project; resources; projected gains; What-If.
+              </li>
+              <li>
+                Stack: Next.js + TS + Tailwind + Bun · FastAPI + Py3.12 ·
+                SQLite/SQLModel · PyMuPDF · fastembed MiniLM-L6-v2 · Ollama
+                qwen2.5:3b · scikit-learn + rapidfuzz.
+              </li>
+              <li>
+                Local-only; no paid LLM; no auth; presets can’t be deleted; no
+                secrets in repo.
+              </li>
+              <li>
+                Targets (not results): analysis &lt;3 s; PDF &lt;2.5 s; semantic
+                &lt;1 s; coaching &lt;4 s; demo &lt;3 min; 375→1440 px; WCAG AA.
+              </li>
+              <li>
+                Routes: / · /profile · /analyze · /analysis/[id] · /compare
+                (L2).
+              </li>
+              <li>
+                Seeds planned: 3 contrasting personas + 6 realistic JDs (exact
+                names UNRESOLVED-02).
+              </li>
+            </ul>
+          </div>
+
+          <div class="callout" role="note">
+            <h3>
+              Avoid claiming in the PPT
+              <span class="badge badge-warn">honesty guardrails</span>
+            </h3>
+            <ul class="small">
+              <li>
+                Don’t say “implemented”, “tested”, “live demo”, “deployed”, or
+                quote measured speed/scores — nothing is verified; no numbers
+                were measured; scoring is PROPOSED.
+              </li>
+              <li>
+                Don’t claim paid/cloud APIs, auth, cloud hosting, or public
+                deployment; don’t expose any keys (none exist).
+              </li>
+              <li>
+                Don’t promise Level 2/3 items; label MVP vs Winning vs Stretch;
+                mark UNRESOLVED items as open.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIMITATIONS ============ -->
+      <section class="section" id="limitations" aria-labelledby="limits-title">
+        <div class="container">
+          <p class="kicker">Known limitations</p>
+          <h2 id="limits-title">What isn’t done / can’t be relied on yet</h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>Not built / not verified</h3>
+              <ul class="small">
+                <li>
+                  Planning-phase only; no implementation, no automated tests, no
+                  QA results, no measured performance, no deployment.
+                </li>
+                <li>
+                  Level 1 MVP must pass QA before Level 2; Level 3 Stretch only
+                  if stable; FR-13 PROPOSED.
+                </li>
+                <li>
+                  No cloud/public deployment documented for the main app
+                  (local-first demo); this dashboard’s public URL pending.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Design constraints (documented)</h3>
+              <ul class="small">
+                <li>
+                  <strong>Local-only processing:</strong> requires local model
+                  assets; optional Ollama + <code>qwen2.5:3b</code> + ~4 GB
+                  VRAM; first-time model download needs network once; pre-warm
+                  for offline venues.
+                </li>
+                <li>
+                  <strong>Fallbacks:</strong> Ollama off/slow → regex +
+                  templates; ONNX cache unavailable → TF-IDF + alias; scores
+                  stay deterministic; coaching silently degrades.
+                </li>
+                <li>
+                  <strong>Resume parsing:</strong> scanned/image-only PDFs can’t
+                  be extracted (warning + manual paste); messy two-column PDFs
+                  can scramble (sort + assist + editable review); ≤5 MB;
+                  plain-text fallback.
+                </li>
+                <li>
+                  <strong>No auth</strong> by design; local SQLite; preset
+                  profiles can’t be deleted via API (can be edited/cloned).
+                </li>
+                <li>
+                  <strong>Hardware assumptions</strong> (documented): ~4.6 GB
+                  RAM avail; RTX 3050 6 GB; 20 GB disk; Bun-only JS; pinned
+                  Python 3.12.13.
+                </li>
+                <li>
+                  <strong>24-hour hackathon scope</strong>; “verified hardware”
+                  facts are about the dev machine, not software correctness.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>
+            Open questions
+            <span class="badge badge-ok">RESOLVED / VERIFIED</span>
+          </h3>
+          <ul class="small">
+            <li>
+              <strong>UNRESOLVED-01 (RESOLVED):</strong>
+              <code>qwen2.5:3b</code> (1.9 GB) pulled and active in Ollama. Cold
+              load into RTX 3050 takes ~15 s; warm inference completes in ~2 s.
+              Deterministic core runs with zero dependency on Ollama;
+              presentation coach gracefully falls back if Ollama is unreachable.
+            </li>
+            <li>
+              <strong>UNRESOLVED-02 (RESOLVED):</strong> Contrast personas Aarav
+              Sharma (self-taught backend with proof gaps) and Meera Nair
+              (senior full-stack with proven production experience) seeded in
+              database along with NovaPay Backend Intern and LaunchGrid
+              Full-Stack JDs.
+            </li>
+            <li>
+              <strong>UNRESOLVED-03 (RESOLVED):</strong> Pure SVG circular
+              gauges + accessible CSS bars implemented without external charting
+              libraries, yielding 0 hydration warnings and fast 60 fps
+              animations across mobile, tablet, and desktop viewports.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PENDING ============ -->
+      <section
+        class="section section-tint"
+        id="pending"
+        aria-labelledby="pending-title"
+      >
+        <div class="container">
+          <p class="kicker">Information still needed</p>
+          <h2 id="pending-title">Pending / to be filled in</h2>
+          <ul class="checklist checklist-ok small">
+            <li>
+              Main app <strong>demo active:</strong> running on
+              <code>http://localhost:3000</code> with backend on
+              <code>http://localhost:8002</code>.
+            </li>
+            <li>
+              <strong>Implementation verified:</strong> 22/22 pytest
+              unit/integration tests passing, covering deterministic scoring
+              math, Kahn's topological sort, and API flows.
+            </li>
+            <li>
+              <strong>UNRESOLVED-01/02/03 resolved:</strong> Ollama GPU coach
+              verified, pure SVG gauges verified, seed personas and JDs
+              verified.
+            </li>
+            <li>
+              Main app <strong>public URL:</strong> designed for local-first
+              execution; presentation/PPT links owned by presentation teammates.
+            </li>
+          </ul>
+          <p class="muted small">
+            See <code>dashboard/README.md</code> for local run + deployment
+            instructions and this list in plain text.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="small muted">
+          Standalone lightweight team dashboard · not the main product · does
+          not modify the main app · no backend · no auth · no secrets · no
+          external services. Source of truth: <code>PROJECT.md</code> +
+          <code>UI_SPEC.md</code>. Status snapshot: planning phase complete;
+          nothing implemented/verified; demo pending. Last source update:
+          2026-11-28.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

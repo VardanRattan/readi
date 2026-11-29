@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Next.js & Frontend builds
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing & Cache
+.pytest_cache/
+coverage/
+
+# Database runtime files
+*.db-wal
+*.db-shm
+*.db-journal
+
+# OS & Logs
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment local overrides
+.env*.local

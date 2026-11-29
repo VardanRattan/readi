@@ -1,0 +1,23 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Readi FastAPI Backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "fastembed>=0.9.1",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+    "pytest>=9.2.0",
+    "python-multipart>=0.0.34",
+    "rapidfuzz>=3.14.6",
+    "scikit-learn>=1.9.1",
+    "sqlmodel>=0.0.50",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
