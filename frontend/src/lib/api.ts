@@ -9,17 +9,28 @@ import {
   TaxonomySkill,
 } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8002";
+// In browser environments, always use relative URLs so requests proxy through Next.js rewrite
+// regardless of whether accessed via localhost, LAN IP, or Cloudflare Tunnel.
+const API_BASE =
+  typeof window !== "undefined"
+    ? ""
+    : process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8002";
 
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE}${endpoint}`;
   try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
     const res = await fetch(url, {
       ...options,
+      signal: options?.signal || controller.signal,
       headers: {
         ...(options?.headers || {}),
       },
     });
+
+    clearTimeout(timeoutId);
 
     if (!res.ok) {
       let errorMsg = `Request failed with status ${res.status}`;

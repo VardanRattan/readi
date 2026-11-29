@@ -81,7 +81,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     } catch (err: unknown) {
       console.error("Failed to load profiles:", err);
       showToast(
-        "Cannot connect to backend at localhost:8002. Start FastAPI server and reload.",
+        "Cannot connect to backend. Please check connection and reload.",
         "error",
       );
     } finally {
@@ -116,7 +116,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         if (!isMounted) return;
         console.error("Failed to load profiles:", err);
         showToast(
-          "Cannot connect to backend at localhost:8002. Start FastAPI server and reload.",
+          "Cannot connect to backend. Please check connection and reload.",
           "error",
         );
       } finally {
