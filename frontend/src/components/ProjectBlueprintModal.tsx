@@ -407,6 +407,7 @@ export function ProjectBlueprintModal({
               disabled={isSimulating}
               onClick={() => {
                 onToggleSimulate(step.id);
+                onClose();
               }}
               className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#2f5d50] text-white hover:bg-[#24493f] transition-colors cursor-pointer disabled:opacity-50"
             >
